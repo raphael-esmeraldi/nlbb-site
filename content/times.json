@@ -1,0 +1,98 @@
+[
+  {
+    "slug": "panela-basket-bauru",
+    "nome": "Panela Basket Bauru",
+    "cidade": "Bauru, SP",
+    "categoria": "Principal",
+    "fundacao": 2026,
+    "ginasio_casa": "Ginásio Panela de Pressão",
+    "escudo": null,
+    "cores": ["#0a0a0a", "#e85a1a"],
+    "atletas_count": 12,
+    "ativo": true
+  },
+  {
+    "slug": "pederneiras-bc",
+    "nome": "Pederneiras Basquete Clube",
+    "cidade": "Pederneiras, SP",
+    "categoria": "Principal",
+    "fundacao": 2026,
+    "ginasio_casa": "Ginásio Municipal de Pederneiras",
+    "escudo": null,
+    "cores": ["#0b1b2e", "#f4a300"],
+    "atletas_count": 11,
+    "ativo": true
+  },
+  {
+    "slug": "ec-noroeste-b",
+    "nome": "EC Noroeste B",
+    "cidade": "Bauru, SP",
+    "categoria": "Principal",
+    "fundacao": 2026,
+    "ginasio_casa": "CT Esporte Clube Noroeste",
+    "escudo": null,
+    "cores": ["#c72020", "#0a0a0a"],
+    "atletas_count": 12,
+    "ativo": true
+  },
+  {
+    "slug": "marilia-hoops",
+    "nome": "Marília Hoops",
+    "cidade": "Marília, SP",
+    "categoria": "Principal",
+    "fundacao": 2026,
+    "ginasio_casa": "Ginásio do Bom Pastor",
+    "escudo": null,
+    "cores": ["#0a0a0a", "#f4efe6"],
+    "atletas_count": 10,
+    "ativo": true
+  },
+  {
+    "slug": "jau-estrela",
+    "nome": "Jaú Estrela",
+    "cidade": "Jaú, SP",
+    "categoria": "Principal",
+    "fundacao": 2026,
+    "ginasio_casa": "Ginásio Municipal Antônio Marin",
+    "escudo": null,
+    "cores": ["#1e7f3d", "#f4efe6"],
+    "atletas_count": 11,
+    "ativo": true
+  },
+  {
+    "slug": "agudos-tigres",
+    "nome": "Agudos Tigres",
+    "cidade": "Agudos, SP",
+    "categoria": "Principal",
+    "fundacao": 2026,
+    "ginasio_casa": "Ginásio Municipal de Agudos",
+    "escudo": null,
+    "cores": ["#f4a300", "#0a0a0a"],
+    "atletas_count": 10,
+    "ativo": true
+  },
+  {
+    "slug": "macatuba-united",
+    "nome": "Macatuba United",
+    "cidade": "Macatuba, SP",
+    "categoria": "Principal",
+    "fundacao": 2026,
+    "ginasio_casa": "Ginásio Municipal de Macatuba",
+    "escudo": null,
+    "cores": ["#0b3d5c", "#e85a1a"],
+    "atletas_count": 11,
+    "ativo": true
+  },
+  {
+    "slug": "lencois-atletico",
+    "nome": "Lençóis Atlético",
+    "cidade": "Lençóis Paulista, SP",
+    "categoria": "Principal",
+    "fundacao": 2026,
+    "ginasio_casa": "Ginásio Municipal de Lençóis",
+    "escudo": null,
+    "cores": ["#0a0a0a", "#f4a300"],
+    "atletas_count": 12,
+    "ativo": true
+  }
+]

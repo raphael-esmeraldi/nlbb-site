@@ -1,26 +1,221 @@
 @import "tailwindcss";
 
+/* ============================================================
+   NLBB · Design Tokens · GH Branding v1.0 (2026-05-27)
+   Fonte canônica: /NLBB/site/brand/10-gh-branding-v1.md
+   PowerPoint original: Branding_NLBB__GH_Branding_.pptx (53 slides)
+   ============================================================ */
+
+@theme {
+  /* Brand colors — 4 cores oficiais, slide 23 */
+  --color-nlbb-ink: #0a0a0a;        /* Preto NLBB · 60% · Primária */
+  --color-nlbb-flame: #e85a1a;      /* Laranja Fogo · 25% · Accent */
+  --color-nlbb-cream: #f4efe6;      /* Creme Raiz · 10% · Light */
+  --color-nlbb-gray: #6b6b6b;       /* Cinza Médio · 5% · Suporte */
+
+  /* Neutral scale (derivadas do preto+creme, não-oficiais) */
+  --color-nlbb-gray-50: #f4efe6;
+  --color-nlbb-gray-100: #e8e1d4;
+  --color-nlbb-gray-200: #cfc6b5;
+  --color-nlbb-gray-300: #b0a896;
+  --color-nlbb-gray-400: #9a9286;
+  --color-nlbb-gray-500: #6b6b6b;
+  --color-nlbb-gray-600: #525252;
+  --color-nlbb-gray-700: #3d3d3d;
+  --color-nlbb-gray-800: #2a2a2a;
+  --color-nlbb-gray-900: #1a1a1a;
+
+  /* State (derivadas, não-oficiais) */
+  --color-nlbb-success: #1e7f3d;
+  --color-nlbb-warning: #e85a1a;    /* Usa o accent oficial em vez de cor extra */
+  --color-nlbb-danger: #c72020;
+  --color-nlbb-info: #6b6b6b;
+
+  /* Semantic surfaces — 60/25/15 (Preto domina · Creme respira · Laranja+Cinza destacam) */
+  --color-bg: var(--color-nlbb-ink);          /* 60% — fundo padrão é PRETO */
+  --color-bg-soft: var(--color-nlbb-cream);   /* 25% — fundo claro pontual */
+  --color-bg-accent: var(--color-nlbb-flame); /* 15% — fundo de destaque pontual */
+  --color-fg: var(--color-nlbb-cream);        /* Texto padrão sobre PRETO */
+  --color-fg-inverse: var(--color-nlbb-ink);  /* Texto sobre CREME */
+  --color-fg-muted: var(--color-nlbb-gray-400);
+  --color-border: var(--color-nlbb-gray-800);
+  --color-border-strong: var(--color-nlbb-cream);
+  --color-border-accent: var(--color-nlbb-flame);
+
+  /* Typography — 3 famílias oficiais (slide 26) */
+  --font-display: var(--font-bebas), "Bebas Neue", "Anton", "Impact", "Arial Black", sans-serif;
+  --font-sans: var(--font-ibm-plex-sans), "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), "IBM Plex Mono", ui-monospace, monospace;
+
+  /* Radius — cantos vivos (manual: zero rounded corners exagerados) */
+  --radius-none: 0;
+  --radius-sm: 2px;
+  --radius-pill: 9999px;
+
+  /* Container */
+  --container-max: 1280px;
+
+  /* Motion */
+  --ease-nlbb: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ============================================================
+   Reset + base
+   60/25/15: site opera majoritariamente em PRETO, com Creme
+   respirando 25% e Laranja só em accents pontuais.
+   ============================================================ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-nlbb-ink);
+  color: var(--color-nlbb-cream);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+  line-height: 1.7;             /* Slide 27 · corpo lh 1.7 */
+  background-color: var(--color-nlbb-ink);
+  color: var(--color-nlbb-cream);
+}
+
+/* Heading defaults — Bebas Neue com tracking codificado */
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+h4, h5, h6 {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+/* Selection — NLBB flame */
+::selection {
+  background-color: var(--color-nlbb-flame);
+  color: var(--color-nlbb-cream);
+}
+
+/* Focus ring padrão NLBB */
+:focus-visible {
+  outline: 2px solid var(--color-nlbb-flame);
+  outline-offset: 2px;
+}
+
+img, svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ============================================================
+   Hierarquia tipográfica · GH Branding v1.0 slide 27
+   Aplique como classe (.t-display-01) ou herde via h1-h6.
+   ============================================================ */
+
+/* Display 01 — Bebas 120–200px tracking +4 · usado em hero/capas */
+.t-display-01 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(5rem, 11vw, 12.5rem);   /* 80–200px */
+  letter-spacing: 0.04em;                  /* tracking +4 */
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+/* Display 02 — Bebas 72–120px tracking +3 · sub-headers de impacto */
+.t-display-02 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(3rem, 7vw, 7.5rem);     /* 48–120px */
+  letter-spacing: 0.035em;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+/* Título — Bebas 32–56px tracking +2 · títulos de seção */
+.t-titulo {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2rem, 3vw, 3.5rem);     /* 32–56px */
+  letter-spacing: 0.025em;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+/* Subtítulo — Plex Sans 500 · 20–28px · destaque editorial */
+.t-subtitulo {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: clamp(1.25rem, 1.6vw, 1.75rem); /* 20–28px */
+  line-height: 1.35;
+}
+
+/* Corpo — Plex Sans 400 · 14–17px · lh 1.7 · texto padrão */
+.t-corpo {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: clamp(0.875rem, 1vw, 1.0625rem); /* 14–17px */
+  line-height: 1.7;
+}
+
+/* Mono Label — Plex Mono 400 · 10–14px · tracking aberto · caixa alta */
+.t-mono-label {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: clamp(0.625rem, 0.75vw, 0.875rem); /* 10–14px */
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+/* ============================================================
+   Utilitários
+   ============================================================ */
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.font-mono-nums {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+}
+
+/* Barra accent laranja — recorrente no manual como ornamento */
+.nlbb-bar {
+  display: inline-block;
+  height: 2px;
+  background-color: var(--color-nlbb-flame);
+}
+
+/* Linha horizontal fina laranja — padrão do layout editorial */
+.nlbb-rule {
+  border: 0;
+  height: 1px;
+  background-color: var(--color-nlbb-flame);
+  opacity: 0.55;
+  margin: 0;
+}
+
+/* Animação pulsante para AO VIVO */
+@keyframes nlbb-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+.animate-nlbb-pulse {
+  animation: nlbb-pulse 1.6s ease-in-out infinite;
 }

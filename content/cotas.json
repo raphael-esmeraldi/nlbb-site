@@ -1,0 +1,106 @@
+{
+  "season": "Season 1 · 2026",
+  "moeda": "BRL",
+  "fonte": "/NLBB/prompts/06-pitch-tailor.md (Brand DNA Ondas 1-3)",
+  "cotas": [
+    {
+      "id": "master",
+      "nome": "Master",
+      "faixa_valor": [40000, 60000],
+      "ordem": 1,
+      "audiencia": "Marca regional/nacional com visibilidade plena",
+      "contrapartidas": [
+        "Logo no jersey de todos os times (peito ou costas)",
+        "Naming em rodadas ou eventos âncora da Season",
+        "Placa LED em todos os ginásios homologados",
+        "Vinheta de abertura de transmissão",
+        "Ativação dedicada no NLBB Day",
+        "Camarote institucional nos jogos da rodada final",
+        "Conteúdo digital exclusivo (reels, scout patrocinado)",
+        "Apresentação institucional no Conselho Deliberativo"
+      ],
+      "destaque": true
+    },
+    {
+      "id": "gold",
+      "nome": "Gold",
+      "faixa_valor": [20000, 30000],
+      "ordem": 2,
+      "audiencia": "Marca regional com posicionamento esportivo claro",
+      "contrapartidas": [
+        "Logo em local secundário do jersey",
+        "Placa LED nos jogos de 4 ginásios",
+        "Vinheta de patrocinador no intervalo",
+        "Ativação no intervalo de 4 jogos da Season",
+        "Conteúdo digital de patrocinador (2 reels)"
+      ],
+      "destaque": false
+    },
+    {
+      "id": "silver",
+      "nome": "Silver",
+      "faixa_valor": [10000, 15000],
+      "ordem": 3,
+      "audiencia": "PME local com vínculo comunitário",
+      "contrapartidas": [
+        "Placa física padronizada nos jogos da rodada de origem",
+        "Menção na vinheta de patrocinadores",
+        "Logo no calendário oficial digital",
+        "1 reel institucional na Season"
+      ],
+      "destaque": false
+    },
+    {
+      "id": "apoio",
+      "nome": "Apoio",
+      "faixa_valor": [3000, 5000],
+      "ordem": 4,
+      "audiencia": "Pequeno negócio local · comerciante de Bauru/região",
+      "contrapartidas": [
+        "Logo agregado no painel de apoiadores",
+        "Menção em material institucional",
+        "Convite institucional para final da Season"
+      ],
+      "destaque": false
+    },
+    {
+      "id": "naming-evento",
+      "nome": "Naming de Evento",
+      "faixa_valor": [8000, 15000],
+      "ordem": 5,
+      "audiencia": "Marca que quer apropriar 1 evento específico (NLBB Day · NLBB Kids · 3x3)",
+      "contrapartidas": [
+        "Nome da marca acoplado ao evento ('NLBB Day powered by X')",
+        "Placa LED e física dedicadas durante o evento",
+        "Ativação completa no espaço do evento",
+        "Direito de uso da imagem do evento por 12 meses"
+      ],
+      "destaque": false
+    },
+    {
+      "id": "transmissao",
+      "nome": "Transmissão",
+      "faixa_valor": [5000, 10000],
+      "ordem": 6,
+      "audiencia": "Marca com foco em mídia digital e cobertura",
+      "contrapartidas": [
+        "Logo na vinheta de transmissão",
+        "Watermark durante o jogo transmitido",
+        "Card de patrocinador na descrição do streaming",
+        "Direito de uso de highlights por 6 meses"
+      ],
+      "destaque": false
+    }
+  ],
+  "9_perfis_de_recusa": [
+    "Apostas não-regulamentadas (sem licença SPA/MF)",
+    "Bebidas alcoólicas, cigarro, vape, anabolizantes (versões zero-álcool são OK)",
+    "Políticos e partidos",
+    "Marcas com comunicação violenta",
+    "Atletas/times com histórico de violência",
+    "Patrocinador que exige naming desproporcional ao tier",
+    "Operadora ilegal em outro mercado",
+    "Greenwashing",
+    "Operadoras de saúde não-Unimed-Bauru (conflito de interesse Salutem)"
+  ]
+}

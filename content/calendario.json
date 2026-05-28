@@ -1,0 +1,112 @@
+[
+  {
+    "id": "S1-R01-J01",
+    "data": "2026-06-13",
+    "hora": "19:00",
+    "timeA_slug": "panela-basket-bauru",
+    "timeB_slug": "pederneiras-bc",
+    "ginasio": "Ginásio Panela de Pressão",
+    "cidade": "Bauru, SP",
+    "categoria": "Principal",
+    "status": "agendado"
+  },
+  {
+    "id": "S1-R01-J02",
+    "data": "2026-06-13",
+    "hora": "21:00",
+    "timeA_slug": "marilia-hoops",
+    "timeB_slug": "jau-estrela",
+    "ginasio": "Ginásio do Bom Pastor",
+    "cidade": "Marília, SP",
+    "categoria": "Principal",
+    "status": "agendado"
+  },
+  {
+    "id": "S1-R02-J01",
+    "data": "2026-06-20",
+    "hora": "19:00",
+    "timeA_slug": "ec-noroeste-b",
+    "timeB_slug": "agudos-tigres",
+    "ginasio": "CT Esporte Clube Noroeste",
+    "cidade": "Bauru, SP",
+    "categoria": "Principal",
+    "status": "agendado"
+  },
+  {
+    "id": "S1-R02-J02",
+    "data": "2026-06-20",
+    "hora": "21:00",
+    "timeA_slug": "macatuba-united",
+    "timeB_slug": "lencois-atletico",
+    "ginasio": "Ginásio Municipal de Macatuba",
+    "cidade": "Macatuba, SP",
+    "categoria": "Principal",
+    "status": "agendado"
+  },
+  {
+    "id": "S1-R03-J01",
+    "data": "2026-06-27",
+    "hora": "19:00",
+    "timeA_slug": "pederneiras-bc",
+    "timeB_slug": "marilia-hoops",
+    "ginasio": "Ginásio Municipal de Pederneiras",
+    "cidade": "Pederneiras, SP",
+    "categoria": "Principal",
+    "status": "agendado"
+  },
+  {
+    "id": "S1-R03-J02",
+    "data": "2026-06-27",
+    "hora": "21:00",
+    "timeA_slug": "panela-basket-bauru",
+    "timeB_slug": "ec-noroeste-b",
+    "ginasio": "Ginásio Panela de Pressão",
+    "cidade": "Bauru, SP",
+    "categoria": "Principal",
+    "status": "agendado"
+  },
+  {
+    "id": "S1-R04-J01",
+    "data": "2026-07-04",
+    "hora": "19:00",
+    "timeA_slug": "jau-estrela",
+    "timeB_slug": "macatuba-united",
+    "ginasio": "Ginásio Municipal Antônio Marin",
+    "cidade": "Jaú, SP",
+    "categoria": "Principal",
+    "status": "agendado"
+  },
+  {
+    "id": "S1-R04-J02",
+    "data": "2026-07-04",
+    "hora": "21:00",
+    "timeA_slug": "agudos-tigres",
+    "timeB_slug": "lencois-atletico",
+    "ginasio": "Ginásio Municipal de Agudos",
+    "cidade": "Agudos, SP",
+    "categoria": "Principal",
+    "status": "agendado"
+  },
+  {
+    "id": "S1-R05-J01",
+    "data": "2026-07-11",
+    "hora": "19:00",
+    "timeA_slug": "lencois-atletico",
+    "timeB_slug": "panela-basket-bauru",
+    "ginasio": "Ginásio Municipal de Lençóis",
+    "cidade": "Lençóis Paulista, SP",
+    "categoria": "Principal",
+    "status": "agendado"
+  },
+  {
+    "id": "S1-R05-J02",
+    "data": "2026-07-11",
+    "hora": "21:00",
+    "timeA_slug": "marilia-hoops",
+    "timeB_slug": "ec-noroeste-b",
+    "ginasio": "Ginásio do Bom Pastor",
+    "cidade": "Marília, SP",
+    "categoria": "Principal",
+    "status": "agendado"
+  }
+]

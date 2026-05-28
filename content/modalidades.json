@@ -1,0 +1,80 @@
+{
+  "fonte": "/NLBB/prompts/07-pitch-tailor-capital.md (Investment Thesis NLBB Holdings & SportFi v1.0)",
+  "tese": {
+    "frase_canonica": "A NLBB é a tese de que gestão profissional + dados + tech transformam o esporte regional em plataforma escalável.",
+    "ancora_de_mercado": {
+      "fonte": "LNB · DRE 2024 auditado BDO",
+      "receita_anual": "R$ 26,2M",
+      "patrocinio": "R$ 22M",
+      "superavit": "R$ 2,7M"
+    },
+    "cenarios_2030": {
+      "base": {
+        "receita": "R$ 7M",
+        "valuation": "R$ 16,8M",
+        "multiplicador": "8x EBITDA"
+      },
+      "otimista": {
+        "receita": "R$ 20M",
+        "valuation": "R$ 200M",
+        "multiplicador": "alvo SportFi escalado"
+      }
+    },
+    "fluxos_de_receita": [
+      "Inscrições (times + atletas + categorias)",
+      "Patrocínio (com Lei de Incentivo ao Esporte)",
+      "Fantasy + produtos digitais",
+      "Licenciamento de dados + naming bet.br"
+    ]
+  },
+  "modalidades": [
+    {
+      "id": "A",
+      "nome": "Parceiro Tecnológico de Pagamentos",
+      "alvo": "Fintechs e adquirentes de pagamento (regionais e B2B)",
+      "estrutura": "Parceria operacional: a fintech processa 100% dos pagamentos da NLBB (inscrições, ingressos, fantasy) com naming 'powered by X' + revenue share + dados de comportamento (com consentimento LGPD).",
+      "volume_estimado_s1": "R$ 120-164K em volume processado",
+      "credibilidade_rapha": "Ex-Superintendente Nacional em adquirência (Granito, InterPag, BMG JV)",
+      "publico_no_site": true
+    },
+    {
+      "id": "B",
+      "nome": "Investidor-Anjo",
+      "alvo": "PF qualificado, family office, ecossistema saúde/Unimed Bauru, interior SP",
+      "estrutura": "Ticket R$ 50-200K · equity 5-15% OU nota conversível com desconto 20-30% · uso dos recursos: estrutura S1 (40%) + tech (25%) + marketing (20%) + jurídico (15%) · múltiplo alvo 3-5x sobre receita S3",
+      "regras": "Track B opera com classes abertas — sem dependência de nome único",
+      "publico_no_site": true
+    },
+    {
+      "id": "C",
+      "nome": "Patrocinador Master via LIE",
+      "alvo": "PJ em Lucro Real (bancos, hospitais, indústrias, redes) que paguem IRPJ",
+      "estrutura": "Mecanismo da Lei de Incentivo ao Esporte (LIE): 2% IRPJ (3% para projeto com inclusão social como NLBB Kids), Decreto 12.861/2026 permanente, custo líquido zero · cota Master R$ 80-200K/Season",
+      "vantagem": "Redireciona imposto que a empresa já pagaria, com visibilidade e ESG.",
+      "publico_no_site": true
+    },
+    {
+      "id": "D",
+      "nome": "Naming Right Operadora .bet.br",
+      "alvo": "Operadora de apostas esportivas licenciada (SPA/MF)",
+      "estrutura": "Naming da liga por Season ('NLBB powered by [Bet]') · R$ 30-100K · transmissão digital + dados de comportamento + jersey space · compliance: NLBB não opera apostas, apenas recebe patrocínio",
+      "referencia_de_mercado": "Naming Rio Claro NBB: R$ 1,2M",
+      "publico_no_site": true
+    },
+    {
+      "id": "E",
+      "nome": "Fornecedor Material Esportivo",
+      "alvo": "Marcas de material esportivo regionais e nacionais (modelo Topper/LBF)",
+      "estrutura": "Marca como fornecedor oficial da NLBB (uniformes + tabela + arbitragem) · visibilidade em jogos transmitidos + jersey + logo em todas as comunicações + licença produto co-branded + royalty por peça vendida",
+      "publico_no_site": true
+    }
+  ],
+  "governanca_track_b": {
+    "estatuto": "Homologado",
+    "conselho_deliberativo": "3 fundadores assinando",
+    "conselho_fiscal": "Eleito por Assembleia · vedação a parentes em 3º grau",
+    "diretores": 13,
+    "dre": "Trimestral ao Conselho Fiscal",
+    "ancora_institucional": "OAB Bauru patrocinadora institucional (primeira credencial não-esportiva)"
+  }
+}

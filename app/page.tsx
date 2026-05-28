@@ -1,65 +1,78 @@
-import Image from "next/image";
+import { Container } from "@/components/ui/Container";
+import { Section } from "@/components/ui/Section";
+import { LinkButton } from "@/components/ui/Button";
 
+/**
+ * Home — placeholder Fase 1.6.
+ *
+ * Mantra autoral oficial #01: "Bora pro choque!" — GH Branding slide 15.
+ * Tagline canônica: "Onde Bauru joga." — GH Branding slide 4.
+ *
+ * O conteúdo completo (hero cinematográfico + manifesto + jogos + times +
+ * governança + newsletter) será implementado na Fase 2.1.
+ * Esta versão valida o design system GH Branding v1.0 com fundo preto
+ * conforme a regra 60/25/15 (60% Preto · 25% Creme · 15% Laranja+Cinza).
+ */
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <>
+      {/* Hero · fundo preto (60% dominante) */}
+      <Section variant="ink" padding="lg">
+        <Container className="text-center">
+          <p className="t-mono-label text-nlbb-flame">
+            Nova Liga de Basquete Brasil
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+          <h1 className="t-display-01 mt-6 text-nlbb-cream">
+            Bora pro<br />choque!
+          </h1>
+          <p className="t-subtitulo mx-auto mt-8 max-w-2xl text-nlbb-cream/70">
+            Onde Bauru joga.
+          </p>
+          <p className="t-corpo mx-auto mt-6 max-w-2xl text-nlbb-cream/55">
+            A liga que faltava no basquete brasileiro. Profissional dentro do amador.
+            Raiz dentro do moderno. Evento onde tem jogo. Comunidade onde tem cidade.
+          </p>
+          <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <LinkButton href="/calendario" variant="track-a" size="lg">
+              Bora pro jogo
+            </LinkButton>
+            <LinkButton href="/invista" variant="ghost" size="lg">
+              Conheça a tese
+            </LinkButton>
+          </div>
+        </Container>
+      </Section>
+
+      {/* Mantra separador · creme respira (25%) */}
+      <Section variant="cream" padding="md">
+        <Container>
+          <hr className="nlbb-rule" />
+          <p className="t-display-02 mt-8 text-nlbb-ink">
+            Aqui se prova jogando.
+          </p>
+          <p className="t-corpo mt-4 text-nlbb-gray-600 max-w-lg">
+            Fase 1.6 do design system concluída. Home completa na Fase 2.1.
+          </p>
+          <hr className="nlbb-rule mt-8" />
+        </Container>
+      </Section>
+
+      {/* Faixa de mantras · accent laranja pontual (15%) */}
+      <Section variant="ink" padding="sm">
+        <Container>
+          <div className="flex flex-wrap gap-x-12 gap-y-2">
+            {[
+              "Liga não se promete, se entrega.",
+              "Sem firula. Com jogo.",
+              "O que não está no DRE não aconteceu.",
+            ].map((mantra) => (
+              <span key={mantra} className="t-mono-label text-nlbb-gray-500">
+                {mantra}
+              </span>
+            ))}
+          </div>
+        </Container>
+      </Section>
+    </>
   );
 }

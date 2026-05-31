@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calendário · NLBB</title>
+<meta name="description" content="Calendário da Taça Bauru de Basquete — jogos de quarta 19h no Ginásio Panela de Pressão. Season 1, NLBB.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Anton&family=Barlow+Condensed:wght@600;700;800;900&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-palette="black-orange" data-typo="bebas">
+
+<nav class="nav" id="nav">
+  <a href="index.html" class="nav-logo">NLBB<span class="dot"></span></a>
+  <div class="nav-links" id="navLinks">
+    <a href="manifesto.html">Manifesto</a>
+    <a href="a-liga.html">A Liga</a>
+    <a href="taca-bauru.html">Taça Bauru</a>
+    <a href="times.html">Times</a>
+    <a href="calendario.html" class="current">Calendário</a>
+    <a href="patrocine.html">Patrocínio</a>
+    <a href="faq.html">FAQ</a>
+    <a href="contato.html">Contato</a>
+    <a href="inscricao.html" class="nav-cta" style="margin-top:.6rem;">Inscreva seu time</a>
+  </div>
+  <div style="display:flex;align-items:center;gap:.6rem;">
+    <a href="inscricao.html" class="nav-cta nav-desktop-cta">Inscreva seu time</a>
+    <button class="nav-burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<main>
+
+<header class="phero">
+  <div class="phero-media"><img src="https://images.pexels.com/photos/1752757/pexels-photo-1752757.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="Bola entrando na cesta de basquete"></div>
+  <div class="phero-grid"></div>
+  <div class="phero-ghost" aria-hidden="true">S1</div>
+  <div class="phero-inner">
+    <div class="phero-bar"></div>
+    <div class="phero-super">Season 1 · 2026</div>
+    <h1 class="phero-title">CALENDÁRIO.</h1>
+    <p class="phero-sub">Fase de classificação da Taça Bauru. Jogos às quartas, transmissão em todas as partidas. <strong>Bora pra quadra.</strong></p>
+  </div>
+</header>
+
+<section class="sec dark">
+  <div class="wrap" id="cal-rodadas"></div>
+</section>
+
+<section class="sec light">
+  <div class="wrap ctastrip">
+    <div>
+      <h2 class="ctastrip-h" style="color:var(--P)">Entenda a competição.</h2>
+      <p class="ctastrip-p" style="color:rgba(10,10,10,.6)">Formato, troféus e classificação da Taça Bauru.</p>
+    </div>
+    <a href="taca-bauru.html" class="btn btn-dark">Ver a Taça Bauru <span class="arrow">→</span></a>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div><div class="footer-logo">NLBB<span class="accent">.</span></div><div class="footer-tag">ONDE BAURU JOGA</div></div>
+      <div class="footer-cols">
+        <div class="footer-col"><h6>Liga</h6><a href="manifesto.html">Manifesto</a><a href="a-liga.html">Governança</a><a href="taca-bauru.html">Taça Bauru</a><a href="times.html">Times</a><a href="calendario.html">Calendário</a></div>
+        <div class="footer-col"><h6>Participe</h6><a href="inscricao.html">Inscreva seu time</a><a href="patrocine.html">Patrocínio</a><a href="faq.html">FAQ</a><a href="contato.html">Comunidade</a></div>
+        <div class="footer-col"><h6>Bauru · SP</h6><a href="contato.html">@nlbb.bauru</a><a href="contato.html">comercial@nlbb.com.br</a><a href="contato.html">imprensa@nlbb.com.br</a></div>
+      </div>
+    </div>
+    <div class="footer-bot"><span>© 2026 NLBB · Nova Liga de Basquete · Bauru/SP</span><span>Aqui se prova jogando · Sem firula, com jogo</span></div>
+  </div>
+</footer>
+
+<div id="tweaks">
+  <div class="tw-title"><span>Tweaks</span><span>NLBB</span></div>
+  <div class="tw-group">
+    <div class="tw-label">Paleta</div>
+    <div class="tw-swatches" id="twPalette">
+      <button class="tw-sw on" data-pal="black-orange"><span style="background:#0A0A0A"></span><span style="background:#E85A1A"></span><span style="background:#F4EFE6"></span></button>
+      <button class="tw-sw" data-pal="navy-orange"><span style="background:#0B1B2E"></span><span style="background:#E85A1A"></span><span style="background:#F4EFE6"></span></button>
+      <button class="tw-sw" data-pal="navy-gold"><span style="background:#0B1B2E"></span><span style="background:#F4A300"></span><span style="background:#F6F1E6"></span></button>
+      <button class="tw-sw" data-pal="black-gold"><span style="background:#0A0A0A"></span><span style="background:#F4A300"></span><span style="background:#F4EFE6"></span></button>
+    </div>
+  </div>
+  <div class="tw-group">
+    <div class="tw-label">Fonte Display</div>
+    <div class="tw-opts" id="twTypo">
+      <button class="tw-btn on" data-typo="bebas">Bebas</button>
+      <button class="tw-btn" data-typo="anton">Anton</button>
+      <button class="tw-btn" data-typo="barlow">Barlow</button>
+    </div>
+  </div>
+  <button class="tw-close" id="twClose">Fechar</button>
+</div>
+
+<script src="nlbb.js"></script>
+<script src="data.js"></script>
+<script>
+  (function () {
+    if (!window.NLBB_CALENDARIO) return;
+    var box = document.getElementById('cal-rodadas');
+    var rodadas = {};
+    window.NLBB_CALENDARIO.forEach(function (j) { (rodadas[j.rodada] = rodadas[j.rodada] || []).push(j); });
+    box.innerHTML = Object.keys(rodadas).sort(function (a, b) { return a - b; }).map(function (n) {
+      var jogos = rodadas[n].map(function (j) {
+        return '<div class="fixture">' +
+          '<div class="fixture-date"><span class="d">' + j.dia + '</span>' + j.mes + '</div>' +
+          '<div class="fixture-match">' +
+            '<span class="fixture-teams">' + window.NLBB_NOME(j.a) + ' × ' + window.NLBB_NOME(j.b) + '</span>' +
+            '<span class="fixture-meta">' + j.semana + ' · ' + j.hora + ' · ' + j.ginasio + ' · ' + j.cidade + '</span>' +
+          '</div>' +
+          '<a href="#" class="fixture-cta">Transmissão</a>' +
+        '</div>';
+      }).join('');
+      return '<div style="margin-bottom:2.5rem">' +
+        '<div style="display:flex;align-items:center;gap:1rem;margin-bottom:.4rem">' +
+          '<span style="font-family:var(--FD);font-size:clamp(1.6rem,3vw,2.2rem);letter-spacing:.03em;color:var(--L)">Rodada ' + String(n).padStart(2, '0') + '</span>' +
+          '<span style="flex:1;height:2px;background:var(--A);opacity:.5"></span>' +
+        '</div>' +
+        '<div class="fixtures">' + jogos + '</div>' +
+      '</div>';
+    }).join('');
+  })();
+</script>
+</body>
+</html>

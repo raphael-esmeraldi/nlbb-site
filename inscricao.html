@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inscreva seu time · NLBB</title>
+<meta name="description" content="Inscreva seu time na NLBB — Taça Bauru, Kids, 3x3, Feminino e Corporate. Liga formalizada, certificado homologado, transmissão e scout do time.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Anton&family=Barlow+Condensed:wght@600;700;800;900&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-palette="black-orange" data-typo="bebas">
+
+<nav class="nav" id="nav">
+  <a href="index.html" class="nav-logo">NLBB<span class="dot"></span></a>
+  <div class="nav-links" id="navLinks">
+    <a href="manifesto.html">Manifesto</a>
+    <a href="a-liga.html">A Liga</a>
+    <a href="taca-bauru.html">Taça Bauru</a>
+    <a href="times.html">Times</a>
+    <a href="calendario.html">Calendário</a>
+    <a href="patrocine.html">Patrocínio</a>
+    <a href="faq.html">FAQ</a>
+    <a href="contato.html">Contato</a>
+    <a href="inscricao.html" class="nav-cta current" style="margin-top:.6rem;">Inscreva seu time</a>
+  </div>
+  <div style="display:flex;align-items:center;gap:.6rem;">
+    <a href="inscricao.html" class="nav-cta nav-desktop-cta">Inscreva seu time</a>
+    <button class="nav-burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<main>
+
+<!-- HERO -->
+<header class="phero">
+  <div class="phero-media"><img src="https://images.pexels.com/photos/2834917/pexels-photo-2834917.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="Jogador de basquete arremessando"></div>
+  <div class="phero-grid"></div>
+  <div class="phero-ghost" aria-hidden="true">+</div>
+  <div class="phero-inner">
+    <div class="phero-bar"></div>
+    <div class="phero-super">Inscrição de times · Season 1</div>
+    <h1 class="phero-title">INSCREVA<br><span class="accent">SEU TIME.</span></h1>
+    <p class="phero-sub">Liga formalizada, certificado homologado, transmissão em todo jogo e scout do seu time rodada a rodada. <strong>Bora pro choque.</strong></p>
+  </div>
+</header>
+
+<!-- CATEGORIAS -->
+<section class="sec darker">
+  <div class="wrap">
+    <div class="cats">
+      <div class="cat dest">
+        <div class="cat-head"><span class="cat-name">Taça Bauru</span><span class="cat-flag">Principal</span></div>
+        <p class="cat-desc">Competição principal · adulto · 8 times · quartas 19h no Panela.</p>
+      </div>
+      <div class="cat"><div class="cat-head"><span class="cat-name">NLBB Kids</span></div><p class="cat-desc">Base e formação. Porque a base é base.</p></div>
+      <div class="cat"><div class="cat-head"><span class="cat-name">NLBB 3x3</span></div><p class="cat-desc">Na rua, formato rápido. Etapas abertas.</p></div>
+      <div class="cat"><div class="cat-head"><span class="cat-name">Feminino</span></div><p class="cat-desc">Em estruturação para a Season 1. Manifeste interesse.</p></div>
+      <div class="cat"><div class="cat-head"><span class="cat-name">Corporate</span></div><p class="cat-desc">Para a empresa que joga.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="sec light">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="titles">
+        <span class="sec-num">Como funciona</span>
+        <h2 class="sec-title">TRÊS PASSOS.<br>SEM FIRULA.</h2>
+      </div>
+    </div>
+    <div class="steps on-cream">
+      <div class="step"><span class="step-n">01</span><h3 class="step-h">Preenche e envia</h3><p class="step-d">Dados do time, responsável e categoria. Cai direto no nosso WhatsApp.</p></div>
+      <div class="step"><span class="step-n">02</span><h3 class="step-h">Recebe o regulamento</h3><p class="step-d">A gente devolve o regulamento, a taxa e os prazos da categoria escolhida.</p></div>
+      <div class="step"><span class="step-n">03</span><h3 class="step-h">Confirma a vaga</h3><p class="step-d">Logo do time, elenco e documentos. Vaga homologada, time na tabela.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FORM -->
+<section class="sec light" style="padding-top:0">
+  <div class="wrap form-wrap">
+    <div class="form-card">
+      <h3>Ficha de inscrição</h3>
+      <p class="form-intro">Preenche que a gente devolve regulamento, taxa e prazos da categoria.</p>
+      <form id="inscForm">
+        <div class="field-2">
+          <div class="field"><label>Nome do time</label><input name="time" placeholder="Ex: Panela Basket Bauru" required></div>
+          <div class="field"><label>Cidade</label><input name="cidade" placeholder="Bauru, SP" required></div>
+        </div>
+        <div class="field">
+          <label>Categoria</label>
+          <select name="categoria" required>
+            <option value="">Selecione…</option>
+            <option>Taça Bauru de Basquete</option>
+            <option>NLBB Kids</option>
+            <option>NLBB 3x3</option>
+            <option>Categoria Feminina</option>
+            <option>NLBB Corporate</option>
+          </select>
+        </div>
+        <div class="field-2">
+          <div class="field"><label>Responsável / técnico</label><input name="responsavel" placeholder="Seu nome" required></div>
+          <div class="field"><label>Telefone / WhatsApp</label><input name="telefone" type="tel" placeholder="(14) 9...." required></div>
+        </div>
+        <div class="field-2">
+          <div class="field"><label>E-mail</label><input name="email" type="email" placeholder="time@email.com" required></div>
+          <div class="field"><label>Atletas (aprox.)</label><input name="atletas" type="number" min="1" placeholder="12"></div>
+        </div>
+        <div class="field"><label>Observações (opcional)</label><textarea name="mensagem" rows="3" placeholder="Conta pra gente qualquer coisa relevante sobre o time…"></textarea></div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Enviar pelo WhatsApp <span class="arrow">→</span></button>
+          <span class="form-alt">ou <a href="mailto:times@nlbb.com.br">times@nlbb.com.br</a></span>
+        </div>
+        <div class="form-ok" id="formOk">Abrimos o WhatsApp com sua mensagem pronta. Se não abriu, fala com a gente em <a href="mailto:times@nlbb.com.br">times@nlbb.com.br</a>.</div>
+      </form>
+    </div>
+
+    <aside>
+      <div class="aside-block">
+        <h4>O que vai precisar</h4>
+        <ul class="doc-list">
+          <li>Logo do time (PNG ou vetor)</li>
+          <li>Lista de atletas com nome e data de nascimento</li>
+          <li>Nome e contato do responsável/técnico</li>
+          <li>Cidade-sede do time</li>
+        </ul>
+      </div>
+      <div class="aside-block taxa-box">
+        <div class="lbl">Taxa de inscrição</div>
+        <div class="val">A definir por categoria</div>
+        <div class="obs">Inclui arbitragem homologada, transmissão, certificado de atleta e scout do time.</div>
+      </div>
+      <div class="aside-block">
+        <h4>Prazos</h4>
+        <dl class="prazo-dl">
+          <div class="row"><dt>Abertura das inscrições</dt><dd>A definir · 2026</dd></div>
+          <div class="row"><dt>Encerramento</dt><dd>A definir · 2026</dd></div>
+          <div class="row"><dt>Congresso técnico</dt><dd>A definir · 2026</dd></div>
+        </dl>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="sec accent">
+  <div class="wrap ctastrip">
+    <div>
+      <h2 class="ctastrip-h">Quer entender a Taça Bauru?</h2>
+      <p class="ctastrip-p">Formato, troféus e tabela completa da competição principal.</p>
+    </div>
+    <a href="taca-bauru.html" class="btn btn-dark">Ver a Taça Bauru <span class="arrow">→</span></a>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div><div class="footer-logo">NLBB<span class="accent">.</span></div><div class="footer-tag">ONDE BAURU JOGA</div></div>
+      <div class="footer-cols">
+        <div class="footer-col"><h6>Liga</h6><a href="manifesto.html">Manifesto</a><a href="a-liga.html">Governança</a><a href="taca-bauru.html">Taça Bauru</a><a href="times.html">Times</a><a href="calendario.html">Calendário</a></div>
+        <div class="footer-col"><h6>Participe</h6><a href="inscricao.html">Inscreva seu time</a><a href="patrocine.html">Patrocínio</a><a href="faq.html">FAQ</a><a href="contato.html">Comunidade</a></div>
+        <div class="footer-col"><h6>Bauru · SP</h6><a href="contato.html">@nlbb.bauru</a><a href="contato.html">comercial@nlbb.com.br</a><a href="contato.html">imprensa@nlbb.com.br</a></div>
+      </div>
+    </div>
+    <div class="footer-bot"><span>© 2026 NLBB · Nova Liga de Basquete · Bauru/SP</span><span>Aqui se prova jogando · Sem firula, com jogo</span></div>
+  </div>
+</footer>
+
+<div id="tweaks">
+  <div class="tw-title"><span>Tweaks</span><span>NLBB</span></div>
+  <div class="tw-group">
+    <div class="tw-label">Paleta</div>
+    <div class="tw-swatches" id="twPalette">
+      <button class="tw-sw on" data-pal="black-orange"><span style="background:#0A0A0A"></span><span style="background:#E85A1A"></span><span style="background:#F4EFE6"></span></button>
+      <button class="tw-sw" data-pal="navy-orange"><span style="background:#0B1B2E"></span><span style="background:#E85A1A"></span><span style="background:#F4EFE6"></span></button>
+      <button class="tw-sw" data-pal="navy-gold"><span style="background:#0B1B2E"></span><span style="background:#F4A300"></span><span style="background:#F6F1E6"></span></button>
+      <button class="tw-sw" data-pal="black-gold"><span style="background:#0A0A0A"></span><span style="background:#F4A300"></span><span style="background:#F4EFE6"></span></button>
+    </div>
+  </div>
+  <div class="tw-group">
+    <div class="tw-label">Fonte Display</div>
+    <div class="tw-opts" id="twTypo">
+      <button class="tw-btn on" data-typo="bebas">Bebas</button>
+      <button class="tw-btn" data-typo="anton">Anton</button>
+      <button class="tw-btn" data-typo="barlow">Barlow</button>
+    </div>
+  </div>
+  <button class="tw-close" id="twClose">Fechar</button>
+</div>
+
+<script src="nlbb.js"></script>
+<script>
+  // Form → WhatsApp (sem backend)
+  (function () {
+    var WPP = "5514999999999"; // ← troque pelo número real (55 + DDD + número)
+    var form = document.getElementById('inscForm');
+    if (!form) return;
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = new FormData(form);
+      var linhas = [
+        "Bora pro choque! Quero inscrever meu time na NLBB.", "",
+        "Time: " + (f.get('time') || '-'),
+        "Cidade: " + (f.get('cidade') || '-'),
+        "Categoria: " + (f.get('categoria') || '-'),
+        "Responsável: " + (f.get('responsavel') || '-'),
+        "Telefone: " + (f.get('telefone') || '-'),
+        "E-mail: " + (f.get('email') || '-'),
+        "Atletas (aprox.): " + (f.get('atletas') || '-')
+      ];
+      var obs = (f.get('mensagem') || '').toString().trim();
+      if (obs) { linhas.push("", "Observações: " + obs); }
+      var url = "https://wa.me/" + WPP + "?text=" + encodeURIComponent(linhas.join("\n"));
+      window.open(url, "_blank", "noopener,noreferrer");
+      document.getElementById('formOk').classList.add('show');
+    });
+  })();
+</script>
+</body>
+</html>

@@ -20,14 +20,15 @@ window.NLBB_CONVIDADOS = [
   { slug: "imprensa", sigla: "IMPREN", nome: "Imprensa", cidade: "Bauru, SP", cores: ["#202020", "#F4EFE6"], escudo: null }
 ];
 
-/* status: "finalizado" | "agendado"
+/* Mantenha os jogos em ordem cronológica: no mesmo dia, a ordem da lista vale como horário.
+   status: "finalizado" | "agendado"
    wo: true → vitória por W.O. (perdedor recebe 0 pt)
    amistoso: true → fora da classificação
    a/b: null → confronto a definir */
 window.NLBB_CALENDARIO = [
   { data: "2026-08-26", hora: "19:00", a: "nlbb", b: "imprensa", placarA: 65, placarB: 27, status: "finalizado", amistoso: true, ginasio: "Ginásio Panela de Pressão", cidade: "Bauru, SP" },
+  { data: "2026-08-26", hora: "", a: "unesp-bauru", b: "country-side-ballers", placarA: 74, placarB: 79, status: "finalizado", ginasio: "Ginásio Panela de Pressão", cidade: "Bauru, SP" }, // logo após o amistoso
   { data: "2026-08-30", hora: "", a: "brotas-alligators", b: "bariri-basket", placarA: 20, placarB: 0, status: "finalizado", wo: true, ginasio: "", cidade: "" },
-  { data: "2026-08-30", hora: "16:00", a: "unesp-bauru", b: "country-side-ballers", placarA: 74, placarB: 79, status: "finalizado", ginasio: "Ginásio Panela de Pressão", cidade: "Bauru, SP" },
   { data: "2026-08-30", hora: "17:15", a: "brotherhood", b: "bauru-streetball", placarA: 105, placarB: 52, status: "finalizado", ginasio: "Ginásio Raduan Trabulsi Filho", cidade: "" },
   { data: "2026-08-30", hora: "19:00", a: "santa-cruz-templars", b: "baska-is-life", placarA: 66, placarB: 81, status: "finalizado", ginasio: "Ginásio Raduan Trabulsi Filho", cidade: "" },
   { data: "2026-09-26", hora: "19:00", a: "bauru-streetball", b: "igaracu-basket", placarA: 69, placarB: 66, status: "finalizado", ginasio: "Ginásio Raduan Trabulsi Filho", cidade: "" },
@@ -77,8 +78,10 @@ function nlbbHoje() {
   const n = new Date();
   return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`;
 }
+/* Ordem cronológica: data e, no mesmo dia, a posição na lista (há jogos sem horário) */
 function nlbbOrdem(a, b) {
-  return (a.data + (a.hora || "")).localeCompare(b.data + (b.hora || ""));
+  const cal = window.NLBB_CALENDARIO;
+  return a.data.localeCompare(b.data) || cal.indexOf(a) - cal.indexOf(b);
 }
 
 /* Próximos jogos (agendados a partir de hoje) */

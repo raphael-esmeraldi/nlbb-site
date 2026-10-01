@@ -1,5 +1,18 @@
 [
   {
+    "id": "S1-20260826-J01",
+    "data": "2026-08-26",
+    "hora": "",
+    "timeA_slug": "unesp-bauru",
+    "timeB_slug": "country-side-ballers",
+    "ginasio": "Ginásio Panela de Pressão",
+    "cidade": "Bauru, SP",
+    "categoria": "Principal",
+    "status": "finalizado",
+    "placarA": 74,
+    "placarB": 79
+  },
+  {
     "id": "S1-20260830-J01",
     "data": "2026-08-30",
     "hora": "",
@@ -16,19 +29,6 @@
   {
     "id": "S1-20260830-J02",
     "data": "2026-08-30",
-    "hora": "16:00",
-    "timeA_slug": "unesp-bauru",
-    "timeB_slug": "country-side-ballers",
-    "ginasio": "Ginásio Panela de Pressão",
-    "cidade": "Bauru, SP",
-    "categoria": "Principal",
-    "status": "finalizado",
-    "placarA": 74,
-    "placarB": 79
-  },
-  {
-    "id": "S1-20260830-J03",
-    "data": "2026-08-30",
     "hora": "17:15",
     "timeA_slug": "brotherhood",
     "timeB_slug": "bauru-streetball",
@@ -40,7 +40,7 @@
     "placarB": 52
   },
   {
-    "id": "S1-20260830-J04",
+    "id": "S1-20260830-J03",
     "data": "2026-08-30",
     "hora": "19:00",
     "timeA_slug": "santa-cruz-templars",

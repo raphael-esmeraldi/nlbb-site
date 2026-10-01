@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Taça Bauru de Basquete · NLBB</title>
-<meta name="description" content="A Taça Bauru de Basquete: 8 times, classificação em turno e returno, play-in e playoffs. Quartas 19h no Ginásio Panela de Pressão. Taça Suzete, Simone Bighetti e Antônio Carlos Barbosa.">
+<meta name="description" content="A Taça Bauru de Basquete: 9 times, classificação em turno e returno, play-in e playoffs. Taça Suzete, Simone Bighetti e Antônio Carlos Barbosa.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Anton&family=Barlow+Condensed:wght@600;700;800;900&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -42,7 +42,7 @@
     <div class="phero-bar"></div>
     <div class="phero-super">Taça Bauru de Basquete · Edição 2026</div>
     <h1 class="phero-title">A TAÇA DA<br><span class="accent">CIDADE.</span></h1>
-    <p class="phero-sub">8 times na classificação em turno e returno, <strong>play-in</strong> pra definir as vagas e <strong>playoffs</strong> no mata-mata. Quem ergue a taça, ergue por Bauru.</p>
+    <p class="phero-sub">9 times na classificação em turno e returno, <strong>play-in</strong> pra definir as vagas e <strong>playoffs</strong> no mata-mata. Quem ergue a taça, ergue por Bauru.</p>
     <div class="phero-meta">
       <div class="phero-meta-item"><span class="phero-meta-num">8</span><span class="phero-meta-lbl">Times na disputa</span></div>
       <div class="phero-meta-item"><span class="phero-meta-num">3</span><span class="phero-meta-lbl">Troféus no ano</span></div>
@@ -56,7 +56,7 @@
   <div class="wrap">
     <div class="steps on-cream" style="background:var(--line)">
       <div class="step" style="background:var(--P)"><span class="proof-num" style="color:var(--A);font-family:var(--FM);font-size:.58rem;letter-spacing:.16em;">ONDE</span><h3 class="step-h">Panela de Pressão</h3><p class="step-d">Ginásio Panela de Pressão · Bauru, SP. A casa da liga.</p></div>
-      <div class="step" style="background:var(--P)"><span class="proof-num" style="color:var(--A);font-family:var(--FM);font-size:.58rem;letter-spacing:.16em;">QUANDO</span><h3 class="step-h">Quartas · 19h</h3><p class="step-d">Rodada toda semana, com transmissão em todo jogo.</p></div>
+      <div class="step" style="background:var(--P)"><span class="proof-num" style="color:var(--A);font-family:var(--FM);font-size:.58rem;letter-spacing:.16em;">QUANDO</span><h3 class="step-h">Fins de semana</h3><p class="step-d">Rodadas aos sábados e domingos. Datas e horários no calendário.</p></div>
       <div class="step" style="background:var(--P)"><span class="proof-num" style="color:var(--A);font-family:var(--FM);font-size:.58rem;letter-spacing:.16em;">QUEM</span><h3 class="step-h">Bauru + região</h3><p class="step-d">Times de Bauru e da microrregião — Pederneiras, Lençóis, Agudos, Jaú, Macatuba.</p></div>
     </div>
   </div>
@@ -106,7 +106,7 @@
       <p class="sec-lead">Da classificação ao título, sem firula: todo mundo joga, o play-in define as vagas e o mata-mata decide.</p>
     </div>
     <div class="steps">
-      <div class="step"><span class="step-n">01</span><h3 class="step-h">Classificação</h3><p class="step-d">8 times · turno e returno · todos contra todos.</p></div>
+      <div class="step"><span class="step-n">01</span><h3 class="step-h">Classificação</h3><p class="step-d">9 times · turno e returno · todos contra todos.</p></div>
       <div class="step"><span class="step-n">02</span><h3 class="step-h">Play-in</h3><p class="step-d">Os primeiros vão direto aos playoffs; os do meio da tabela disputam as vagas restantes em jogo único.</p></div>
       <div class="step"><span class="step-n">03</span><h3 class="step-h">Playoffs</h3><p class="step-d">Mata-mata. Semifinais em melhor de 3, final em jogo único.</p></div>
     </div>
@@ -129,11 +129,11 @@
         <span class="sec-num">Classificação</span>
         <h2 class="sec-title">A TABELA.</h2>
       </div>
-      <p class="sec-lead">Vitória = 2 pts · Derrota = 1 pt. A tabela se atualiza a cada rodada.</p>
+      <p class="sec-lead">Vitória = 2 pts · Derrota = 1 pt · Derrota por W.O. = 0. Desempate: saldo de pontos. A tabela se atualiza a cada rodada.</p>
     </div>
     <div class="classif">
       <table>
-        <thead><tr><th>#</th><th>Time</th><th>J</th><th>V</th><th>D</th><th>Saldo</th><th>Pts</th></tr></thead>
+        <thead><tr><th>#</th><th>Time</th><th>J</th><th>V</th><th>D</th><th>PF</th><th>PC</th><th>Saldo</th><th>Pts</th></tr></thead>
         <tbody id="classif-body"></tbody>
       </table>
     </div>
@@ -213,15 +213,15 @@
 <script src="nlbb.js"></script>
 <script src="data.js"></script>
 <script>
-  // Classificação — 8 times zerados (ordem alfabética) até haver resultados
+  // Classificação — calculada a partir dos jogos finalizados em data.js
   (function () {
-    if (!window.NLBB_TIMES) return;
+    if (!window.NLBB_CLASSIFICACAO) return;
     const tb = document.getElementById('classif-body');
-    const sorted = [...window.NLBB_TIMES].sort((a, b) => a.nome.localeCompare(b.nome));
-    tb.innerHTML = sorted.map((t, i) => `<tr>
+    const sinal = n => (n > 0 ? '+' : '') + n;
+    tb.innerHTML = window.NLBB_CLASSIFICACAO().map((l, i) => `<tr>
       <td class="pos">${String(i + 1).padStart(2, '0')}</td>
-      <td class="team"><span class="colorbar">${t.cores.map(c => `<span style="background:${c}"></span>`).join('')}</span>${t.nome}<span class="city">${t.cidade}</span></td>
-      <td>0</td><td>0</td><td>0</td><td>0</td><td class="pts">0</td>
+      <td class="team">${window.NLBB_ESCUDO(l.time.slug, 30)}${l.time.nome}${l.time.cidade ? `<span class="city">${l.time.cidade}</span>` : ''}</td>
+      <td>${l.j}</td><td>${l.v}</td><td>${l.d}</td><td>${l.pf}</td><td>${l.pc}</td><td>${sinal(l.saldo)}</td><td class="pts">${l.pts}</td>
     </tr>`).join('');
   })();
 </script>

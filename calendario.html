@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Calendário · NLBB</title>
-<meta name="description" content="Calendário da Taça Bauru de Basquete — jogos de quarta 19h no Ginásio Panela de Pressão. Season 1, NLBB.">
+<meta name="description" content="Calendário da Taça Bauru de Basquete — próximos jogos e resultados. Season 1, NLBB.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Anton&family=Barlow+Condensed:wght@600;700;800;900&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -41,7 +41,7 @@
     <div class="phero-bar"></div>
     <div class="phero-super">Season 1 · 2026</div>
     <h1 class="phero-title">CALENDÁRIO.</h1>
-    <p class="phero-sub">Fase de classificação da Taça Bauru. Jogos às quartas, transmissão em todas as partidas. <strong>Bora pra quadra.</strong></p>
+    <p class="phero-sub">Fase de classificação da Taça Bauru: resultados de cada rodada e os próximos jogos. <strong>Bora pra quadra.</strong></p>
   </div>
 </header>
 
@@ -103,27 +103,20 @@
   (function () {
     if (!window.NLBB_CALENDARIO) return;
     var box = document.getElementById('cal-rodadas');
-    var rodadas = {};
-    window.NLBB_CALENDARIO.forEach(function (j) { (rodadas[j.rodada] = rodadas[j.rodada] || []).push(j); });
-    box.innerHTML = Object.keys(rodadas).sort(function (a, b) { return a - b; }).map(function (n) {
-      var jogos = rodadas[n].map(function (j) {
-        return '<div class="fixture">' +
-          '<div class="fixture-date"><span class="d">' + j.dia + '</span>' + j.mes + '</div>' +
-          '<div class="fixture-match">' +
-            '<span class="fixture-teams">' + window.NLBB_NOME(j.a) + ' × ' + window.NLBB_NOME(j.b) + '</span>' +
-            '<span class="fixture-meta">' + j.semana + ' · ' + j.hora + ' · ' + j.ginasio + ' · ' + j.cidade + '</span>' +
-          '</div>' +
-          '<a href="#" class="fixture-cta">Transmissão</a>' +
-        '</div>';
-      }).join('');
-      return '<div style="margin-bottom:2.5rem">' +
+    function bloco(titulo, jogos) {
+      return '<div style="margin-bottom:3.5rem">' +
         '<div style="display:flex;align-items:center;gap:1rem;margin-bottom:.4rem">' +
-          '<span style="font-family:var(--FD);font-size:clamp(1.6rem,3vw,2.2rem);letter-spacing:.03em;color:var(--L)">Rodada ' + String(n).padStart(2, '0') + '</span>' +
+          '<span style="font-family:var(--FD);font-size:clamp(1.6rem,3vw,2.2rem);letter-spacing:.03em;color:var(--L)">' + titulo + '</span>' +
           '<span style="flex:1;height:2px;background:var(--A);opacity:.5"></span>' +
         '</div>' +
-        '<div class="fixtures">' + jogos + '</div>' +
+        '<div class="fixtures">' + jogos.map(window.NLBB_FIXTURE).join('') + '</div>' +
       '</div>';
-    }).join('');
+    }
+    var proximos = window.NLBB_PROXIMOS();
+    var resultados = window.NLBB_RESULTADOS();
+    box.innerHTML =
+      (proximos.length ? bloco('Próximos jogos', proximos) : '') +
+      (resultados.length ? bloco('Resultados', resultados) : '');
   })();
 </script>
 </body>

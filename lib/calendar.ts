@@ -6,7 +6,7 @@ export interface Jogo {
   id: string;
   data: string; // ISO date (YYYY-MM-DD)
   hora: string; // HH:MM
-  timeA_slug: string;
+  timeA_slug: string; // "" = confronto a definir
   timeB_slug: string;
   ginasio: string;
   cidade: string;
@@ -15,6 +15,7 @@ export interface Jogo {
   placarA?: number;
   placarB?: number;
   quarto?: string; // "1º Q" | "2º Q" | "3º Q" | "4º Q" | "Prorrogação"
+  wo?: boolean; // vitória por W.O. (perdedor recebe 0 pt)
 }
 
 export type BannerState =

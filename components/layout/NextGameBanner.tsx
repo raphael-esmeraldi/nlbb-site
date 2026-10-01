@@ -12,6 +12,7 @@ interface Time {
 const times = timesData as Time[];
 
 function nomeTime(slug: string): string {
+  if (!slug) return "A definir";
   return times.find((t) => t.slug === slug)?.nome ?? slug;
 }
 

@@ -109,7 +109,7 @@
       <a class="hub-card" href="taca-bauru.html">
         <span class="hub-num">01 — Competição</span>
         <h3 class="hub-title">Taça Bauru</h3>
-        <p class="hub-desc">8 times, play-in e playoffs. Três troféus, um campeão do ano.</p>
+        <p class="hub-desc">9 times, play-in e playoffs. Três troféus, um campeão do ano.</p>
         <span class="hub-go">Ver formato e tabela <span class="arrow">→</span></span>
       </a>
       <a class="hub-card" href="times.html">
@@ -121,7 +121,7 @@
       <a class="hub-card" href="calendario.html">
         <span class="hub-num">03 — Agenda</span>
         <h3 class="hub-title">Calendário</h3>
-        <p class="hub-desc">Quartas, 19h, no Panela. Transmissão em todo jogo.</p>
+        <p class="hub-desc">Próximos jogos e resultados de cada rodada.</p>
         <span class="hub-go">Ver calendário <span class="arrow">→</span></span>
       </a>
       <a class="hub-card" href="a-liga.html">
@@ -154,30 +154,11 @@
         <span class="sec-num">Calendário</span>
         <h2 class="sec-title">PRÓXIMOS<br>JOGOS.</h2>
       </div>
-      <p class="sec-lead">Quartas, 19h, no Ginásio Panela de Pressão. Transmissão desde a primeira partida. <a href="calendario.html" style="color:var(--A);text-decoration:underline;">Ver calendário completo →</a></p>
+      <p class="sec-lead">Rodadas nos fins de semana da Taça Bauru. Confira os próximos confrontos e os últimos resultados. <a href="calendario.html" style="color:var(--A);text-decoration:underline;">Ver calendário completo →</a></p>
     </div>
-    <div class="fixtures">
-      <div class="fixture">
-        <div class="fixture-date"><span class="d">13</span>JUN</div>
-        <div class="fixture-match"><span class="fixture-teams">Panela Basket × Pederneiras</span><span class="fixture-meta">Season 1 · Rodada 1 · Ginásio Panela</span></div>
-        <a href="calendario.html" class="fixture-cta">Transmissão</a>
-      </div>
-      <div class="fixture">
-        <div class="fixture-date"><span class="d">20</span>JUN</div>
-        <div class="fixture-match"><span class="fixture-teams">EC Noroeste B × Agudos Tigres</span><span class="fixture-meta">Season 1 · Rodada 2 · CT Noroeste</span></div>
-        <a href="calendario.html" class="fixture-cta">Transmissão</a>
-      </div>
-      <div class="fixture">
-        <div class="fixture-date"><span class="d">27</span>JUN</div>
-        <div class="fixture-match"><span class="fixture-teams">Panela Basket × EC Noroeste B</span><span class="fixture-meta">Season 1 · Rodada 3 · Ginásio Panela</span></div>
-        <a href="calendario.html" class="fixture-cta">Transmissão</a>
-      </div>
-      <div class="fixture">
-        <div class="fixture-date"><span class="d">04</span>JUL</div>
-        <div class="fixture-match"><span class="fixture-teams">Jaú Estrela × Macatuba United</span><span class="fixture-meta">Season 1 · Rodada 4 · Gin. Antônio Marin</span></div>
-        <a href="calendario.html" class="fixture-cta">Transmissão</a>
-      </div>
-    </div>
+    <div class="fixtures" id="home-proximos"></div>
+    <p class="mono" style="font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--A);margin-top:2.4rem">Últimos resultados</p>
+    <div class="fixtures" id="home-resultados"></div>
   </div>
 </section>
 
@@ -268,5 +249,13 @@
 </div>
 
 <script src="nlbb.js"></script>
+<script src="data.js"></script>
+<script>
+  (function () {
+    if (!window.NLBB_CALENDARIO) return;
+    document.getElementById('home-proximos').innerHTML = window.NLBB_PROXIMOS(4).map(window.NLBB_FIXTURE).join('');
+    document.getElementById('home-resultados').innerHTML = window.NLBB_RESULTADOS(4).map(window.NLBB_FIXTURE).join('');
+  })();
+</script>
 </body>
 </html>

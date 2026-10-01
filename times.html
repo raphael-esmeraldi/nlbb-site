@@ -39,9 +39,9 @@
   <div class="phero-ghost" aria-hidden="true">8</div>
   <div class="phero-inner">
     <div class="phero-bar"></div>
-    <div class="phero-super">Season 1 · 8 times</div>
+    <div class="phero-super">Season 1 · 9 times</div>
     <h1 class="phero-title">QUEM ENTRA<br><span class="accent">EM QUADRA.</span></h1>
-    <p class="phero-sub">Times de Bauru e da microrregião na disputa pela Taça Bauru. Cada um com elenco homologado, casa e cores.</p>
+    <p class="phero-sub">Times de Bauru e da microrregião na disputa pela Taça Bauru. Escudo, cidade e campanha de cada um na Taça Bauru.</p>
   </div>
 </header>
 
@@ -105,15 +105,20 @@
   (function () {
     if (!window.NLBB_TIMES) return;
     var grid = document.getElementById('teams-grid');
-    grid.innerHTML = window.NLBB_TIMES.map(function (t) {
+    var tabela = window.NLBB_CLASSIFICACAO();
+    grid.innerHTML = tabela.map(function (l, i) {
+      var t = l.time;
       return '<article class="team-card">' +
-        '<div class="team-colors">' + t.cores.map(function (c) { return '<span style="background:' + c + '"></span>'; }).join('') + '</div>' +
+        '<div class="team-head">' + window.NLBB_ESCUDO(t.slug, 88) +
+          '<div class="team-rec"><b>' + String(i + 1).padStart(2, '0') + 'º</b>' + l.pts + ' pts</div>' +
+        '</div>' +
         '<h2 class="team-name">' + t.nome + '</h2>' +
-        '<p class="team-city">' + t.cidade + '</p>' +
+        '<p class="team-city">' + (t.cidade || t.sigla) + '</p>' +
         '<dl class="team-dl">' +
-          '<div class="row"><dt>Ginásio</dt><dd>' + t.ginasio + '</dd></div>' +
-          '<div class="row"><dt>Atletas</dt><dd>' + t.atletas + '</dd></div>' +
-          '<div class="row"><dt>Categoria</dt><dd>Principal</dd></div>' +
+          '<div class="row"><dt>Sigla</dt><dd>' + t.sigla + '</dd></div>' +
+          '<div class="row"><dt>Campanha</dt><dd>' + l.v + 'V · ' + l.d + 'D</dd></div>' +
+          '<div class="row"><dt>Saldo</dt><dd>' + (l.saldo > 0 ? '+' : '') + l.saldo + '</dd></div>' +
+          '<div class="row"><dt>Cores</dt><dd><span class="team-colors" style="display:inline-flex">' + t.cores.map(function (c) { return '<span style="background:' + c + '"></span>'; }).join('') + '</span></dd></div>' +
         '</dl>' +
       '</article>';
     }).join('');

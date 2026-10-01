@@ -261,6 +261,19 @@ img, svg { display: block; max-width: 100%; }
 .fixture-meta { font-family: var(--FM); font-size: .58rem; letter-spacing: .1em; opacity: .55; text-transform: uppercase; }
 .fixture-cta { font-family: var(--FM); font-size: .58rem; letter-spacing: .12em; text-transform: uppercase; padding: .5rem .8rem; border: 1px solid currentColor; opacity: .7; transition: .18s; }
 .fixture-cta:hover { opacity: 1; background: var(--A); color: var(--P); border-color: var(--A); }
+.fixture-tag { font-family: var(--FM); font-size: .56rem; letter-spacing: .14em; text-transform: uppercase; padding: .45rem .7rem; border: 1px solid currentColor; opacity: .55; white-space: nowrap; }
+.fixture-tag.wo, .fixture-tag.amistoso { color: var(--A); opacity: 1; }
+/* placar em duas linhas (time A / time B) */
+.fx-lines { display: flex; flex-direction: column; gap: .35rem; }
+.fx-line { display: flex; align-items: center; gap: .65rem; font-family: var(--FD); font-size: clamp(1.15rem,2vw,1.45rem); letter-spacing: .03em; line-height: 1; }
+.fx-line .fx-score { margin-left: auto; min-width: 2.4ch; text-align: right; font-variant-numeric: tabular-nums; }
+.fx-line.win .fx-score { color: var(--A); }
+.fx-line.lose { opacity: .5; }
+.fx-tbd { font-family: var(--FD); font-size: clamp(1.15rem,2vw,1.45rem); letter-spacing: .03em; opacity: .6; }
+
+/* ── ESCUDOS ── */
+.escudo { display: inline-block; flex-shrink: 0; vertical-align: middle; border-radius: 6px; object-fit: cover; background: #fff; }
+.escudo-sigla { display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; font-family: var(--FM); font-weight: 600; letter-spacing: 0; line-height: 1; box-shadow: inset 0 0 0 1px rgba(244,239,230,.18); }
 
 .news { display: flex; flex-direction: column; gap: 1rem; }
 .news-card { display: flex; gap: 1.1rem; align-items: stretch; background: var(--Plt); border: 1px solid var(--line); overflow: hidden; transition: border-color .2s; }
@@ -434,10 +447,11 @@ img, svg { display: block; max-width: 100%; }
 .classif th:nth-child(2) { text-align: left; }
 .classif td { padding: .85rem .8rem; border-top: 1px solid var(--line); text-align: center; font-family: var(--FM); font-variant-numeric: tabular-nums; font-size: .9rem; color: rgba(244,239,230,.8); }
 .classif td.pos { color: var(--A); font-weight: 600; }
-.classif td.team { text-align: left; font-family: var(--FD); font-size: 1.3rem; letter-spacing: .03em; color: var(--L); }
+.classif td.team { text-align: left; white-space: nowrap; font-family: var(--FD); font-size: 1.3rem; letter-spacing: .03em; color: var(--L); }
 .classif td.team .city { font-family: var(--FM); font-size: .62rem; letter-spacing: .06em; color: rgba(244,239,230,.4); margin-left: .5rem; }
 .classif td.pts { font-family: var(--FD); font-size: 1.4rem; color: var(--A); }
 .classif tbody tr:hover { background: var(--Plt); }
+.classif td.team .escudo { margin-right: .7rem; }
 .classif .colorbar { display: inline-flex; width: 8px; height: 22px; overflow: hidden; vertical-align: middle; margin-right: .6rem; }
 .classif .colorbar span { flex: 1; }
 
@@ -446,6 +460,10 @@ img, svg { display: block; max-width: 100%; }
 .team-card { background: var(--P); padding: clamp(1.6rem,3vw,2rem); transition: background .2s; }
 .team-card:hover { background: var(--Plt); }
 .team-colors { display: flex; height: 8px; width: 96px; overflow: hidden; }
+.team-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.team-card .escudo { border-radius: 12px; }
+.team-rec { font-family: var(--FM); font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; color: rgba(244,239,230,.45); text-align: right; line-height: 1.6; }
+.team-rec b { display: block; font-family: var(--FD); font-weight: 400; font-size: 2rem; letter-spacing: .02em; color: var(--A); line-height: 1; }
 .team-colors span { flex: 1; }
 .team-name { font-family: var(--FD); font-size: clamp(1.6rem,2.5vw,2.1rem); letter-spacing: .03em; line-height: .95; margin-top: 1rem; }
 .team-city { font-family: var(--FM); font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; color: var(--A); margin-top: .4rem; }

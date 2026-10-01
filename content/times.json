@@ -36,7 +36,7 @@
     "slug": "santa-cruz-templars",
     "sigla": "SCT",
     "nome": "Santa Cruz Templars",
-    "cidade": "",
+    "cidade": "Santa Cruz do Rio Pardo, SP",
     "categoria": "Principal",
     "fundacao": null,
     "ginasio_casa": null,
@@ -90,7 +90,7 @@
     "categoria": "Principal",
     "fundacao": null,
     "ginasio_casa": null,
-    "escudo": null,
+    "escudo": "/escudos/bauru-streetball.webp",
     "cores": [
       "#f07a12",
       "#0a0a0a"
@@ -122,7 +122,7 @@
     "categoria": "Principal",
     "fundacao": null,
     "ginasio_casa": null,
-    "escudo": null,
+    "escudo": "/escudos/igaracu-basket.webp",
     "cores": [
       "#0a0a0a",
       "#c9a04a",
@@ -139,7 +139,7 @@
     "categoria": "Principal",
     "fundacao": null,
     "ginasio_casa": null,
-    "escudo": null,
+    "escudo": "/escudos/bariri-basket.webp",
     "cores": [
       "#1b2a4a",
       "#8fa9cc",

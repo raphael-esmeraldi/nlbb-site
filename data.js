@@ -5,13 +5,13 @@
 window.NLBB_TIMES = [
   { slug: "brotherhood", sigla: "BRTHR", nome: "Brotherhood", cidade: "Bauru, SP", cores: ["#0A0A0A", "#E8681A", "#F4EFE6"], escudo: "escudos/brotherhood.webp" },
   { slug: "baska-is-life", sigla: "BASKA", nome: "Baska Is Life", cidade: "Bauru, SP", cores: ["#120806", "#F26A1B"], escudo: "escudos/baska-is-life.webp" },
-  { slug: "santa-cruz-templars", sigla: "SCT", nome: "Santa Cruz Templars", cidade: "", cores: ["#3A4250", "#C9A45C", "#C8443A"], escudo: "escudos/santa-cruz-templars.webp" },
+  { slug: "santa-cruz-templars", sigla: "SCT", nome: "Santa Cruz Templars", cidade: "Santa Cruz do Rio Pardo, SP", cores: ["#3A4250", "#C9A45C", "#C8443A"], escudo: "escudos/santa-cruz-templars.webp" },
   { slug: "country-side-ballers", sigla: "CNTRY", nome: "Country Side Ballers", cidade: "Bauru, SP", cores: ["#0A0A0A", "#F4EFE6"], escudo: "escudos/country-side-ballers.webp" },
   { slug: "brotas-alligators", sigla: "BROTAS", nome: "Brotas Alligators", cidade: "Brotas, SP", cores: ["#3DBE1F", "#E2501F", "#0A0A0A"], escudo: "escudos/brotas-alligators.webp" },
-  { slug: "bauru-streetball", sigla: "STREET", nome: "Bauru Streetball", cidade: "Bauru, SP", cores: ["#F07A12", "#0A0A0A"], escudo: null },
+  { slug: "bauru-streetball", sigla: "STREET", nome: "Bauru Streetball", cidade: "Bauru, SP", cores: ["#F07A12", "#0A0A0A"], escudo: "escudos/bauru-streetball.webp" },
   { slug: "unesp-bauru", sigla: "UNESP", nome: "Unesp Bauru", cidade: "Bauru, SP", cores: ["#0B1A6B", "#E8C62A"], escudo: "escudos/unesp-bauru.webp" },
-  { slug: "igaracu-basket", sigla: "IGRÇ", nome: "Igaraçu Basket", cidade: "Igaraçu do Tietê, SP", cores: ["#0A0A0A", "#C9A04A", "#B23A2E"], escudo: null },
-  { slug: "bariri-basket", sigla: "BARIRI", nome: "Bariri Basket", cidade: "Bariri, SP", cores: ["#1B2A4A", "#8FA9CC", "#C8662A"], escudo: null }
+  { slug: "igaracu-basket", sigla: "IGRÇ", nome: "Igaraçu Basket", cidade: "Igaraçu do Tietê, SP", cores: ["#0A0A0A", "#C9A04A", "#B23A2E"], escudo: "escudos/igaracu-basket.webp" },
+  { slug: "bariri-basket", sigla: "BARIRI", nome: "Bariri Basket", cidade: "Bariri, SP", cores: ["#1B2A4A", "#8FA9CC", "#C8662A"], escudo: "escudos/bariri-basket.webp" }
 ];
 
 /* Participantes de amistosos (não entram na classificação) */

@@ -4,7 +4,16 @@ Site institucional e de competição da NLBB ("Onde Bauru joga"). Next.js 16 (Ap
 
 > Leia `AGENTS.md` antes de codar: esta versão do Next.js tem mudanças que não batem com o conhecimento prévio. A documentação local fica em `node_modules/next/dist/docs/` depois do `npm install`.
 
+## Onde está o quê (nov/2026)
+
+- **Site público:** páginas HTML em `public/*.html`, servidas em URLs limpas (`/calendario`, `/taca-bauru`…) pelas `rewrites` de `next.config.ts`.
+- **Dados (times, jogos, resultados, contatos, link do NLBB One):** `public/data.js`. Para lançar um resultado, preencha `placarA`/`placarB` e troque `status` para `"finalizado"`; a classificação se recalcula sozinha.
+- **Escudos:** `public/escudos/<slug>.webp`.
+- **App Router (`app/`, `components/`):** design system GH Branding; as páginas serão portadas uma a uma.
+
 ## Documentação
+
+- [`docs/auditoria-2026-11-28.md`](docs/auditoria-2026-11-28.md) — auditoria de 28/11: o que estava quebrado, o que foi corrigido, o que falta.
 
 - [`docs/proposta-site-v2.md`](docs/proposta-site-v2.md) — análise profunda do estado atual e proposta de melhorias (UX/UI, motion, funções, otimizações, segurança), com referências.
 - [`docs/integracao-nlbb-one.md`](docs/integracao-nlbb-one.md) — contrato de integração com o NLBB One (eventos, API, segurança, fotos, modelo de dados).

@@ -7,9 +7,9 @@
   /* ---------- persisted state ---------- */
   const defaults = { palette: 'black-orange', typo: 'bebas', hero: 'full', manifesto: 'media' };
   let state = Object.assign({}, defaults);
-  try { state = Object.assign(state, JSON.parse(localStorage.getItem(LS) || '{}')); } catch (e) {}
+  try { state = Object.assign(state, JSON.parse(localStorage.getItem(LS) || '{}')); } catch { /* storage indisponível */ }
 
-  function save() { try { localStorage.setItem(LS, JSON.stringify(state)); } catch (e) {} }
+  function save() { try { localStorage.setItem(LS, JSON.stringify(state)); } catch { /* storage indisponível */ } }
 
   function apply() {
     root.setAttribute('data-palette', state.palette);
@@ -79,12 +79,14 @@
     setPanel(open);
     fab.style.display = open ? 'none' : 'block';
   });
-  document.body.appendChild(fab);
+  // Painel de Tweaks é ferramenta de design: só aparece com ?tweaks na URL
+  if (/[?&]tweaks\b/.test(location.search)) document.body.appendChild(fab);
   // hide fab when panel open initially
   if (closeBtn) closeBtn.addEventListener('click', () => { fab.style.display = 'block'; });
 
   // host protocol — respond to common toggle messages
   window.addEventListener('message', (e) => {
+    if (!panel || e.source !== window.parent || window.parent === window) return; // só o host de design (iframe)
     const d = e.data;
     const t = (d && (d.type || d.action || d)) || '';
     if (typeof t === 'string' && /tweak/i.test(t)) {
@@ -125,7 +127,7 @@
   );
   revealEls.forEach(el => el.classList.add('reveal'));
   const revObs = new IntersectionObserver((entries) => {
-    entries.forEach((en, i) => {
+    entries.forEach((en) => {
       if (en.isIntersecting) {
         en.target.style.transitionDelay = Math.min(en.target.dataset.i || 0, 4) * 60 + 'ms';
         en.target.classList.add('in');

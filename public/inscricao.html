@@ -7,26 +7,26 @@
 <meta name="description" content="Inscreva seu time na NLBB — Taça Bauru, Kids, 3x3, Feminino e Corporate. Liga formalizada, certificado homologado, transmissão e scout do time.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Anton&family=Barlow+Condensed:wght@600;700;800;900&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
 </head>
 <body data-palette="black-orange" data-typo="bebas">
 
 <nav class="nav" id="nav">
-  <a href="index.html" class="nav-logo">NLBB<span class="dot"></span></a>
+  <a href="/" class="nav-logo">NLBB<span class="dot"></span></a>
   <div class="nav-links" id="navLinks">
-    <a href="manifesto.html">Manifesto</a>
-    <a href="a-liga.html">A Liga</a>
-    <a href="taca-bauru.html">Taça Bauru</a>
-    <a href="times.html">Times</a>
-    <a href="calendario.html">Calendário</a>
-    <a href="patrocine.html">Patrocínio</a>
-    <a href="faq.html">FAQ</a>
-    <a href="contato.html">Contato</a>
-    <a href="inscricao.html" class="nav-cta current" style="margin-top:.6rem;">Inscreva seu time</a>
+    <a href="/manifesto">Manifesto</a>
+    <a href="/a-liga">A Liga</a>
+    <a href="/taca-bauru">Taça Bauru</a>
+    <a href="/times">Times</a>
+    <a href="/calendario">Calendário</a>
+    <a href="/patrocine">Patrocínio</a>
+    <a href="/faq">FAQ</a>
+    <a href="/contato">Contato</a>
+    <a href="/inscricao" class="nav-cta current" style="margin-top:.6rem;">Inscreva seu time</a>
   </div>
   <div style="display:flex;align-items:center;gap:.6rem;">
-    <a href="inscricao.html" class="nav-cta nav-desktop-cta">Inscreva seu time</a>
+    <a href="/inscricao" class="nav-cta nav-desktop-cta">Inscreva seu time</a>
     <button class="nav-burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
   </div>
 </nav>
@@ -152,7 +152,7 @@
       <h2 class="ctastrip-h">Quer entender a Taça Bauru?</h2>
       <p class="ctastrip-p">Formato, troféus e tabela completa da competição principal.</p>
     </div>
-    <a href="taca-bauru.html" class="btn btn-dark">Ver a Taça Bauru <span class="arrow">→</span></a>
+    <a href="/taca-bauru" class="btn btn-dark">Ver a Taça Bauru <span class="arrow">→</span></a>
   </div>
 </section>
 
@@ -163,9 +163,9 @@
     <div class="footer-top">
       <div><div class="footer-logo">NLBB<span class="accent">.</span></div><div class="footer-tag">ONDE BAURU JOGA</div></div>
       <div class="footer-cols">
-        <div class="footer-col"><h6>Liga</h6><a href="manifesto.html">Manifesto</a><a href="a-liga.html">Governança</a><a href="taca-bauru.html">Taça Bauru</a><a href="times.html">Times</a><a href="calendario.html">Calendário</a></div>
-        <div class="footer-col"><h6>Participe</h6><a href="inscricao.html">Inscreva seu time</a><a href="patrocine.html">Patrocínio</a><a href="faq.html">FAQ</a><a href="contato.html">Comunidade</a></div>
-        <div class="footer-col"><h6>Bauru · SP</h6><a href="contato.html">@nlbb.bauru</a><a href="contato.html">comercial@nlbb.com.br</a><a href="contato.html">imprensa@nlbb.com.br</a></div>
+        <div class="footer-col"><h6>Liga</h6><a href="/manifesto">Manifesto</a><a href="/a-liga">Governança</a><a href="/taca-bauru">Taça Bauru</a><a href="/times">Times</a><a href="/calendario">Calendário</a></div>
+        <div class="footer-col"><h6>Participe</h6><a href="/inscricao">Inscreva seu time</a><a href="/patrocine">Patrocínio</a><a href="/faq">FAQ</a><a href="/contato">Comunidade</a></div>
+        <div class="footer-col"><h6>Bauru · SP</h6><a href="https://www.instagram.com/nlbb.oficial/" target="_blank" rel="noopener">@nlbb.oficial</a><a href="/contato">comercial@nlbb.com.br</a><a href="/contato">imprensa@nlbb.com.br</a></div>
       </div>
     </div>
     <div class="footer-bot"><span>© 2026 NLBB · Nova Liga de Basquete · Bauru/SP</span><span>Aqui se prova jogando · Sem firula, com jogo</span></div>
@@ -194,13 +194,22 @@
   <button class="tw-close" id="twClose">Fechar</button>
 </div>
 
-<script src="nlbb.js"></script>
+<script src="/nlbb.js"></script>
+<script src="/data.js"></script>
 <script>
   // Form → WhatsApp (sem backend)
   (function () {
-    var WPP = "5514999999999"; // ← troque pelo número real (55 + DDD + número)
+    var C = window.NLBB_CONTATO || {};
+    var WPP = C.whatsapp; // número oficial em data.js (NLBB_CONTATO.whatsapp)
+    var EMAIL = (C.email && C.email.times) || "times@nlbb.com.br";
     var form = document.getElementById('inscForm');
     if (!form) return;
+    if (!WPP) {
+      var btn = form.querySelector('button[type="submit"]');
+      if (btn) btn.innerHTML = 'Enviar por e-mail <span class="arrow">→</span>';
+      var ok = document.getElementById('formOk');
+      if (ok) ok.innerHTML = 'Abrimos seu e-mail com a mensagem pronta. Se não abriu, escreve pra <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>.';
+    }
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var f = new FormData(form);
@@ -216,8 +225,13 @@
       ];
       var obs = (f.get('mensagem') || '').toString().trim();
       if (obs) { linhas.push("", "Observações: " + obs); }
-      var url = "https://wa.me/" + WPP + "?text=" + encodeURIComponent(linhas.join("\n"));
-      window.open(url, "_blank", "noopener,noreferrer");
+      var texto = linhas.join("\n");
+      if (WPP) {
+        window.open("https://wa.me/" + WPP + "?text=" + encodeURIComponent(texto), "_blank", "noopener,noreferrer");
+      } else {
+        // Sem WhatsApp oficial configurado: abre o e-mail já preenchido
+        window.location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Inscrição de time · " + (f.get('time') || '')) + "&body=" + encodeURIComponent(texto);
+      }
       document.getElementById('formOk').classList.add('show');
     });
   })();

@@ -1,9 +1,9 @@
 import { Container } from "@/components/ui/Container";
-import { Section } from "@/components/ui/Section";
 import { Button, LinkButton } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Input, Textarea, Select } from "@/components/ui/Input";
 import { Logo } from "@/components/ui/Logo";
+import { notFound } from "next/navigation";
 
 export const metadata = {
   title: "Showcase — DEV",
@@ -17,6 +17,8 @@ export const metadata = {
  * Acesse em: /dev/showcase
  */
 export default function Showcase() {
+  // Ferramenta interna: não existe em produção
+  if (process.env.NODE_ENV === "production") notFound();
   return (
     <div className="bg-nlbb-ink">
       {/* Header editorial interno */}
@@ -36,7 +38,7 @@ export default function Showcase() {
             GH Branding v1.0
           </h2>
           <p className="t-corpo mt-3 max-w-2xl text-nlbb-gray-400">
-            "A força está no peso da letra e na composição editorial." — slide 18.
+            &ldquo;A força está no peso da letra e na composição editorial.&rdquo; — slide 18.
             Sem pictograma · Sem glifo · Sem círculo · Sem N estilizado.
           </p>
 

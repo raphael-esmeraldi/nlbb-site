@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NLBB · Nova Liga de Basquete Brasil — site
 
-## Getting Started
+Site institucional e de competição da NLBB ("Onde Bauru joga"). Next.js 16 (App Router, React 19, Tailwind v4) publicado em Cloudflare Workers via OpenNext.
 
-First, run the development server:
+> Leia `AGENTS.md` antes de codar: esta versão do Next.js tem mudanças que não batem com o conhecimento prévio. A documentação local fica em `node_modules/next/dist/docs/` depois do `npm install`.
+
+## Documentação
+
+- [`docs/proposta-site-v2.md`](docs/proposta-site-v2.md) — análise profunda do estado atual e proposta de melhorias (UX/UI, motion, funções, otimizações, segurança), com referências.
+- [`docs/integracao-nlbb-one.md`](docs/integracao-nlbb-one.md) — contrato de integração com o NLBB One (eventos, API, segurança, fotos, modelo de dados).
+- [`docs/roadmap.md`](docs/roadmap.md) — Passo 0 e Sprints 0–3, tarefa a tarefa, com critérios de aceite.
+
+## Stack
+
+| Camada | Ferramenta |
+|--------|------------|
+| Framework | Next.js 16 (App Router, Turbopack), React 19 |
+| Estilo | Tailwind CSS v4 (tokens em `app/globals.css` via `@theme`), fontes via `next/font` (Bebas Neue, IBM Plex Sans, IBM Plex Mono) |
+| Deploy | Cloudflare Workers com `@opennextjs/cloudflare`; config em `wrangler.jsonc` (bindings `ASSETS`, `IMAGES`, `WORKER_SELF_REFERENCE`) |
+| Conteúdo | JSON em `content/` (times, calendário, cotas, modalidades) e Markdown (manifesto) |
+
+## Scripts
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install          # dependências
+npm run dev          # servidor local em http://localhost:3000
+npm run lint         # ESLint
+npm run build        # next build
+npm run preview      # build OpenNext + preview local no runtime do Workers
+npm run deploy       # build OpenNext + deploy
+npm run upload       # build OpenNext + upload de versão (sem promover)
+npm run cf-typegen   # gera cloudflare-env.d.ts a partir do wrangler.jsonc
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Estrutura
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+app/                  rotas (App Router): layout, home, dev/showcase, icon
+components/layout/    Header, Footer, NextGameBanner (faixa contextual de próximo jogo)
+components/ui/        Button, Card, Container, Input, Logo, Section
+content/              dados e textos (times, calendário, cotas, modalidades, manifesto)
+lib/                  calendar.ts (estado da faixa), utils.ts (cn)
+public/               assets estáticos e _headers (cache de /_next/static)
+docs/                 proposta, contrato de integração, roadmap
+*.html, styles.css, nlbb.js, data.js   protótipo estático de referência (não é servido pelo Next)
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Estado atual
 
-## Learn More
+Fase 1.6: design system GH Branding v1.0 validado (`/dev/showcase`) e Home placeholder. As rotas linkadas no header ainda não existem; o plano de implementação está em `docs/roadmap.md`.
 
-To learn more about Next.js, take a look at the following resources:
+## Marca
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+GH Branding v1.0 — 4 cores (preto `#0a0a0a`, laranja `#e85a1a`, creme `#f4efe6`, cinza `#6b6b6b`), regra 60/25/15 com o preto dominante, cantos vivos, Bebas Neue para display e IBM Plex para texto e dados. Mantras: "Bora pro choque!", "Onde Bauru joga.", "Aqui se prova jogando."

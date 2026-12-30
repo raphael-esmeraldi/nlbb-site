@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "nlbb-faculdade",
+  "account_id": "a80d1eec755f12c56446627f3cfa13d6",
+  "main": "src/index.tsx",
+  "compatibility_date": "2026-12-29",
+  "upload_source_maps": true,
+  // Worker separado do site principal: publicar aqui não altera www.nlbb.com.br.
+  "routes": [{ "pattern": "faculdade.nlbb.com.br", "custom_domain": true }],
+  "workers_dev": false,
+  // Vídeos passam pelo Worker: só quem entrou assiste, e o celular pode avançar (pedidos parciais).
+  "assets": { "directory": "public", "binding": "ASSETS", "run_worker_first": ["/videos/*"] },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "nlbb-faculdade",
+      "database_id": "71ead118-3d32-4134-bb8a-3eee04d4592a",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "ratelimits": [
+    { "name": "LIMITE", "namespace_id": "7301", "simple": { "limit": 10, "period": 60 } }
+  ],
+  "observability": { "enabled": true, "traces": { "enabled": true } }
+}

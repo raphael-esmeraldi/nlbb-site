@@ -1,0 +1,26 @@
+{
+  "name": "nlbb-faculdade",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "types": "wrangler types",
+    "check": "wrangler types && tsc --noEmit",
+    "test": "node --test test/*.test.ts",
+    "importar": "node scripts/importar.mjs",
+    "coordenacao": "node scripts/coordenacao.mjs",
+    "banco:local": "wrangler d1 migrations apply nlbb-faculdade --local",
+    "banco:producao": "wrangler d1 migrations apply nlbb-faculdade --remote",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "hono": "^5.0.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "marked": "^18.4.5",
+    "typescript": "^7.1.2",
+    "wrangler": "^4.177.0"
+  }
+}

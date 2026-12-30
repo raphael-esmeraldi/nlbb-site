@@ -7,7 +7,7 @@ import { createMiddleware } from "hono/factory";
 import { secureHeaders } from "hono/secure-headers";
 import * as d from "./dados.ts";
 import * as t from "./paginas.tsx";
-import { corrigir, situacaoFinal, situacaoModulo, sortearProva } from "./regras.ts";
+import { corrigir, faixa, situacaoFinal, situacaoModulo, sortearProva } from "./regras.ts";
 
 type Amb = { Bindings: Env; Variables: { pessoa: d.Pessoa | null } };
 type Ctx = Context<Amb>;
@@ -16,7 +16,7 @@ const COOKIE = "sessao";
 
 app.use(secureHeaders({
   contentSecurityPolicy: {
-    defaultSrc: ["'none'"], scriptSrc: ["'self'"], styleSrc: ["'self'"], fontSrc: ["'self'"], imgSrc: ["'self'"],
+    defaultSrc: ["'none'"], scriptSrc: ["'self'"], styleSrc: ["'self'"], fontSrc: ["'self'"], imgSrc: ["'self'"], mediaSrc: ["'self'"],
     formAction: ["'self'"], frameAncestors: ["'none'"], baseUri: ["'none'"],
   },
   referrerPolicy: "same-origin",
@@ -32,7 +32,7 @@ app.use(async (c, next) => {
 
 const exigeEntrada = createMiddleware<Amb>(async (c, next) => (c.var.pessoa ? next() : c.redirect("/entrar", 303)));
 const exigeCoordenacao = createMiddleware<Amb>(async (c, next) => (c.var.pessoa?.papel === "coordenacao" ? next() : naoAchei(c)));
-for (const r of ["/estudar", "/aula/*", "/prova/*", "/tentativa/*", "/resultado/*", "/curso/:id/pedir"]) app.use(r, exigeEntrada);
+for (const r of ["/estudar", "/videos/*", "/aula/*", "/prova/*", "/tentativa/*", "/resultado/*", "/curso/:id/pedir"]) app.use(r, exigeEntrada);
 app.use("/coordenacao/*", exigeCoordenacao);
 
 const naoAchei = (c: Ctx) => c.html(<t.Mensagem pessoa={c.var.pessoa} titulo="Página não encontrada"><p>O endereço pode ter mudado. <a href="/">Voltar ao início</a>.</p></t.Mensagem>, 404);
@@ -141,6 +141,40 @@ async function acesso(c: Ctx, cursoId: string) {
   if (!curso || (pessoa.papel !== "coordenacao" && !ficha.matriculas.has(cursoId))) return null;
   return { pessoa, curso, h: ficha.historico(cursoId) };
 }
+
+app.get("/videos/:arquivo", async (c) => {
+  const arquivo = await c.env.ASSETS.fetch(new URL(c.req.path, c.req.url));
+  if (!arquivo.ok || !arquivo.body) return naoAchei(c);
+  // A entrega de arquivos da Cloudflare nem sempre informa o tamanho; o importador o deixa no endereço do vídeo.
+  const total = Number(arquivo.headers.get("content-length") ?? c.req.query("t"));
+  const h = new Headers({ "content-type": arquivo.headers.get("content-type") ?? "application/octet-stream", "cache-control": "private, max-age=86400" });
+  if (!Number.isInteger(total) || total < 1) return new Response(arquivo.body, { headers: h });
+  h.set("accept-ranges", "bytes");
+  const parte = faixa(c.req.header("range"), total);
+  if (parte === "invalida") {
+    await arquivo.body.cancel();
+    return new Response(null, { status: 416, headers: { "content-range": `bytes */${total}` } });
+  }
+  if (!parte) {
+    h.set("content-length", String(total));
+    return new Response(arquivo.body, { headers: h });
+  }
+  const { inicio, fim } = parte;
+  h.set("content-range", `bytes ${inicio}-${fim}/${total}`);
+  let lidos = 0;
+  const recorte = new TransformStream<Uint8Array, Uint8Array>({
+    transform(pedaco, saida) {
+      const de = Math.max(0, inicio - lidos);
+      const ate = Math.min(pedaco.length, fim + 1 - lidos);
+      lidos += pedaco.length;
+      if (de < ate) saida.enqueue(pedaco.subarray(de, ate));
+      if (lidos > fim) saida.terminate();
+    },
+  });
+  const { readable, writable } = new FixedLengthStream(fim - inicio + 1);
+  c.executionCtx.waitUntil(arquivo.body.pipeThrough(recorte).pipeTo(writable).catch(() => {}));
+  return new Response(readable, { status: 206, headers: h });
+});
 
 app.on(["GET", "POST"], "/aula/:id", async (c) => {
   const aula = await d.lerAula(c.env.DB, c.req.param("id"));

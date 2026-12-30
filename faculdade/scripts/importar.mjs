@@ -1,9 +1,10 @@
 // Importa um ou mais cursos para o banco. Pode rodar de novo: atualiza sem apagar o histórico dos alunos.
 // Uso: node scripts/importar.mjs [--producao] [--so-conferir] <pasta-do-curso> [...]
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { basename, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { Marked } from "marked";
 
 const args = process.argv.slice(2);
@@ -29,6 +30,7 @@ const marked = new Marked({
 });
 const paraHtml = (md) =>
   marked.parse(md).replaceAll("<table>", '<div class="rolagem" tabindex="0"><table>').replaceAll("</table>", "</table></div>");
+const LIMITE_ARQUIVO = 25 * 1024 * 1024; // máximo por arquivo publicado na Cloudflare
 const temHtml = (t) => /<\/?[a-z][^>]*>/i.test(t.replace(/<https?:[^>]*>/g, ""));
 
 function lerCurso(pasta) {
@@ -44,6 +46,7 @@ function lerCurso(pasta) {
   if (curso.situacao && !["revisao", "publicado"].includes(curso.situacao)) erro('curso.json: situacao deve ser "revisao" ou "publicado"');
 
   const aulas = [];
+  const videos = [];
   for (const m of curso.modulos)
     for (const id of m.aulas) {
       const arq = join(pasta, "aulas", `${id}.md`);
@@ -59,11 +62,18 @@ function lerCurso(pasta) {
       if (temHtml(c[2])) erro(`${id}: tem HTML`);
       const video = campo("video");
       const temVideo = video && video !== "null";
-      if (temVideo && !video.startsWith("https://")) erro(`${id}: vídeo precisa começar com https://`);
+      const local = temVideo && !video.startsWith("https://");
+      if (local && video !== `${id}.mp4`) erro(`${id}: o vídeo deve se chamar ${id}.mp4 ou ser um endereço https://`);
+      else if (local) for (const ext of ["mp4", "vtt", "jpg"]) {
+        const v = join(pasta, "videos", `${id}.${ext}`);
+        if (!existsSync(v)) erro(`${id}: falta videos/${id}.${ext}`);
+        else if (statSync(v).size > LIMITE_ARQUIVO) erro(`${id}: videos/${id}.${ext} passa de 25 MiB`);
+        else videos.push(v);
+      }
       aulas.push({
         id, modulo: m.id, titulo: campo("titulo"), minutos,
         artigos: (campo("artigos") ?? "").replace(/[[\]"]/g, ""),
-        video: temVideo ? video : null, html: paraHtml(c[2]),
+        video: local && existsSync(join(pasta, "videos", video)) ? `${video}?t=${statSync(join(pasta, "videos", video)).size}` : temVideo ? video : null, html: paraHtml(c[2]),
       });
     }
 
@@ -87,14 +97,16 @@ function lerCurso(pasta) {
   if (provaFinal && doBanco.length < provaFinal.questoes) erro(`prova final pede ${provaFinal.questoes} questões, o banco tem ${doBanco.length}`);
   const arqPratica = join(pasta, pratica?.arquivo ?? "pratica.md");
   const praticaHtml = existsSync(arqPratica) ? paraHtml(readFileSync(arqPratica, "utf8")) : null;
-  return { curso, aulas, questoes, praticaHtml, erros };
+  return { curso, aulas, questoes, praticaHtml, videos, erros };
 }
 
 const agora = new Date().toISOString();
 const linhas = [];
+const copiar = [];
 let falhou = false;
 pastas.forEach((pasta, i) => {
-  const { curso, aulas, questoes, praticaHtml, erros } = lerCurso(pasta);
+  const { curso, aulas, questoes, praticaHtml, videos, erros } = lerCurso(pasta);
+  if (videos) copiar.push(...videos);
   if (erros.length) { console.error(`${pasta}\n  ${erros.join("\n  ")}`); falhou = true; return; }
   console.log(`${curso.titulo}: ${curso.modulos.length} módulos, ${aulas.length} aulas, ${questoes.length} questões${curso.situacao === "revisao" ? " (em revisão: só a coordenação vê)" : ""}`);
   const c = sql(curso.id);
@@ -110,6 +122,14 @@ pastas.forEach((pasta, i) => {
 });
 if (falhou) { console.error("\nNada foi importado."); process.exit(1); }
 if (args.includes("--so-conferir")) process.exit(0);
+
+// Os vídeos vão ao ar com o próximo `npm run deploy`.
+if (copiar.length) {
+  const destino = fileURLToPath(new URL("../public/videos/", import.meta.url));
+  mkdirSync(destino, { recursive: true });
+  for (const v of copiar) copyFileSync(v, join(destino, basename(v)));
+  console.log(`${copiar.length / 3} vídeos copiados para public/videos.`);
+}
 
 const arquivo = join(mkdtempSync(join(tmpdir(), "faculdade-")), "importar.sql");
 writeFileSync(arquivo, linhas.join("\n"));

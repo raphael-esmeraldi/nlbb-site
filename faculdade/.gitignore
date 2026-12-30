@@ -3,5 +3,6 @@ node_modules
 worker-configuration.d.ts
 # Conteúdo e gabaritos nunca entram no repositório (ele é público)
 conteudo/
+public/videos/
 *.sql.local
 questoes.json

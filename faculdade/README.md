@@ -44,3 +44,7 @@ Campos opcionais do `curso.json`: `area` (`arbitragem` ou `ensino`), `publico`, 
 - O certificado sai sozinho quando provas, curso de abertura e avaliação prática estão completos.
 - Acesso por código pessoal, guardado só como hash. Gerar um novo derruba os aparelhos conectados.
 - Menor de 18 anos informa o responsável, e a coordenação confirma a autorização antes de aprovar.
+
+## Vídeos das aulas
+
+No cabeçalho da aula, `video: <id-da-aula>.mp4`. Na pasta do curso, em `videos/`, ficam três arquivos com o id da aula: `.mp4` (H.264 e AAC, 16:9, até 25 MiB, com `-movflags +faststart`), `.vtt` (legenda) e `.jpg` (capa). O importador copia tudo para `public/videos/`, que não entra no repositório, e o vídeo vai ao ar no próximo `npm run deploy`. Só quem entrou com o código assiste. Também vale um endereço `https://`, que abre em outra aba.

@@ -157,3 +157,12 @@ export async function hash(texto: string): Promise<string> {
 
 /** "38.2" e "B.8" são artigos da regra; o resto é o nome da fonte. */
 export const citar = (fonte: string) => (/^([A-Z]\.)?\d/.test(fonte) ? `Artigo ${fonte}.` : `Fonte: ${fonte}.`);
+
+/** Lê o cabeçalho Range (um trecho só). Sem ele, ou em formato que não atendemos, devolve null: vai o arquivo inteiro. */
+export function faixa(range: string | undefined, total: number): { inicio: number; fim: number } | "invalida" | null {
+  const m = /^bytes=(\d*)-(\d*)$/.exec(range ?? "");
+  if (!m || (!m[1] && !m[2])) return null;
+  const inicio = m[1] ? Number(m[1]) : Math.max(0, total - Number(m[2]));
+  const fim = m[1] && m[2] ? Math.min(Number(m[2]), total - 1) : total - 1;
+  return inicio > fim ? "invalida" : { inicio, fim };
+}

@@ -93,3 +93,12 @@ test("citação separa artigo da regra de outras fontes", () => {
   assert.equal(r.citar("B.8"), "Artigo B.8.");
   assert.equal(r.citar("Método NLBB, módulo 1"), "Fonte: Método NLBB, módulo 1.");
 });
+
+test("vídeo atende pedidos parciais do celular", () => {
+  assert.equal(r.faixa(undefined, 100), null);
+  assert.deepEqual(r.faixa("bytes=0-1", 100), { inicio: 0, fim: 1 });
+  assert.deepEqual(r.faixa("bytes=90-", 100), { inicio: 90, fim: 99 });
+  assert.deepEqual(r.faixa("bytes=-10", 100), { inicio: 90, fim: 99 });
+  assert.deepEqual(r.faixa("bytes=50-999", 100), { inicio: 50, fim: 99 });
+  assert.equal(r.faixa("bytes=100-", 100), "invalida");
+});

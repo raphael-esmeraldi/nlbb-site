@@ -7,7 +7,8 @@
   // Worker separado do site principal: publicar aqui não altera www.nlbb.com.br.
   "routes": [{ "pattern": "faculdade.nlbb.com.br", "custom_domain": true }],
   "workers_dev": false,
-  "assets": { "directory": "public" },
+  // Vídeos passam pelo Worker: só quem entrou assiste, e o celular pode avançar (pedidos parciais).
+  "assets": { "directory": "public", "binding": "ASSETS", "run_worker_first": ["/videos/*"] },
   "d1_databases": [
     {
       "binding": "DB",

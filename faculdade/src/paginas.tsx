@@ -338,7 +338,14 @@ export function PaginaAula(p: {
         <p class="trilho"><a href={`/curso/${curso.id}`}>{curso.titulo}</a> <span>{modulo.titulo}</span></p>
         <h1>{aula.titulo}</h1>
         <p class="medidas">{aula.minutos} minutos{aula.artigos && `. Artigos ${aula.artigos}`}.{feita && " Aula concluída."}</p>
-        {aula.video && <p class="acoes"><a class="botao vazado" href={aula.video} target="_blank" rel="noopener">Assistir ao vídeo</a></p>}
+        {aula.video?.startsWith("https://")
+          ? <p class="acoes"><a class="botao vazado" href={aula.video} target="_blank" rel="noopener">Assistir ao vídeo</a></p>
+          : aula.video && (
+            <video class="video" controls playsinline preload="metadata" poster={`/videos/${aula.id}.jpg`} aria-label={`Vídeo da aula: ${aula.titulo}`}>
+              <source src={`/videos/${aula.video}`} type="video/mp4" />
+              <track kind="captions" src={`/videos/${aula.id}.vtt`} srclang="pt-BR" label="Português" default />
+            </video>
+          )}
         <div class="prosa">{raw(aula.html)}</div>
         <section id="verificacao" class="verificacao">
           <h2>{questoes.length ? "Confira o que ficou" : "Terminou a aula?"}</h2>

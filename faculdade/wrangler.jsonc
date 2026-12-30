@@ -1,6 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "nlbb-faculdade",
+  "account_id": "a80d1eec755f12c56446627f3cfa13d6",
   "main": "src/index.tsx",
   "compatibility_date": "2026-12-29",
   "upload_source_maps": true,
@@ -13,8 +14,7 @@
     {
       "binding": "DB",
       "database_name": "nlbb-faculdade",
-      // Trocar pelo id do banco criado na conta (ver README).
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "71ead118-3d32-4134-bb8a-3eee04d4592a",
       "migrations_dir": "migrations"
     }
   ],

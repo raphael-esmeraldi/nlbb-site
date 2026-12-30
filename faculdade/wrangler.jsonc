@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "nlbb-faculdade",
+  "main": "src/index.tsx",
+  "compatibility_date": "2026-12-29",
+  "upload_source_maps": true,
+  // Worker separado do site principal: publicar aqui não altera www.nlbb.com.br.
+  "routes": [{ "pattern": "faculdade.nlbb.com.br", "custom_domain": true }],
+  "workers_dev": false,
+  "assets": { "directory": "public" },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "nlbb-faculdade",
+      // Trocar pelo id do banco criado na conta (ver README).
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "ratelimits": [
+    { "name": "LIMITE", "namespace_id": "7301", "simple": { "limit": 10, "period": 60 } }
+  ],
+  "observability": { "enabled": true, "traces": { "enabled": true } }
+}

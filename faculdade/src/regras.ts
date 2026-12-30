@@ -16,6 +16,7 @@ export type Curso = {
   versao: string;
   prerequisitos: string[];
   certificado?: boolean;
+  situacao?: "revisao" | "publicado";
   avaliacao: Avaliacao;
   modulos: Modulo[];
 };
@@ -153,3 +154,6 @@ export async function hash(texto: string): Promise<string> {
   const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(texto));
   return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
 }
+
+/** "38.2" e "B.8" são artigos da regra; o resto é o nome da fonte. */
+export const citar = (fonte: string) => (/^([A-Z]\.)?\d/.test(fonte) ? `Artigo ${fonte}.` : `Fonte: ${fonte}.`);

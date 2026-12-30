@@ -41,6 +41,7 @@ function lerCurso(pasta) {
   if (erros.length) return { erros };
   curso.prerequisitos ??= [];
   curso.area ??= "arbitragem";
+  if (curso.situacao && !["revisao", "publicado"].includes(curso.situacao)) erro('curso.json: situacao deve ser "revisao" ou "publicado"');
 
   const aulas = [];
   for (const m of curso.modulos)
@@ -95,10 +96,10 @@ let falhou = false;
 pastas.forEach((pasta, i) => {
   const { curso, aulas, questoes, praticaHtml, erros } = lerCurso(pasta);
   if (erros.length) { console.error(`${pasta}\n  ${erros.join("\n  ")}`); falhou = true; return; }
-  console.log(`${curso.titulo}: ${curso.modulos.length} módulos, ${aulas.length} aulas, ${questoes.length} questões`);
+  console.log(`${curso.titulo}: ${curso.modulos.length} módulos, ${aulas.length} aulas, ${questoes.length} questões${curso.situacao === "revisao" ? " (em revisão: só a coordenação vê)" : ""}`);
   const c = sql(curso.id);
   linhas.push(
-    `INSERT INTO cursos (id, ordem, area, dados, pratica_html, atualizado) VALUES (${c}, ${curso.ordem ?? i}, ${sql(curso.area)}, ${sql(JSON.stringify(curso))}, ${sql(praticaHtml)}, ${sql(agora)}) ON CONFLICT(id) DO UPDATE SET ordem=excluded.ordem, area=excluded.area, dados=excluded.dados, pratica_html=excluded.pratica_html, atualizado=excluded.atualizado;`,
+    `INSERT INTO cursos (id, ordem, area, dados, pratica_html, publicado, atualizado) VALUES (${c}, ${curso.ordem ?? i}, ${sql(curso.area)}, ${sql(JSON.stringify(curso))}, ${sql(praticaHtml)}, ${curso.situacao === "revisao" ? 0 : 1}, ${sql(agora)}) ON CONFLICT(id) DO UPDATE SET ordem=excluded.ordem, area=excluded.area, dados=excluded.dados, pratica_html=excluded.pratica_html, publicado=excluded.publicado, atualizado=excluded.atualizado;`,
     `UPDATE aulas SET ativa=0 WHERE curso_id=${c};`,
     `UPDATE questoes SET ativa=0 WHERE curso_id=${c};`,
   );

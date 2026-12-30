@@ -87,3 +87,9 @@ test("código de acesso", () => {
   assert.match(r.novoCodigo(), /^[A-HJKMNP-Z2-9]{4}(-[A-HJKMNP-Z2-9]{4}){2}$/);
   assert.equal(r.limparCodigo(" abcd-efgh 2345 "), "ABCDEFGH2345");
 });
+
+test("citação separa artigo da regra de outras fontes", () => {
+  assert.equal(r.citar("38.2.2"), "Artigo 38.2.2.");
+  assert.equal(r.citar("B.8"), "Artigo B.8.");
+  assert.equal(r.citar("Método NLBB, módulo 1"), "Fonte: Método NLBB, módulo 1.");
+});

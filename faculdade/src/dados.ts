@@ -28,9 +28,10 @@ export type Certificado = {
 const DIAS_SESSAO = 60;
 const agora = () => new Date().toISOString();
 
-export async function listarCursos(db: D1Database): Promise<CursoCompleto[]> {
+/** Curso em revisão só aparece para a coordenação. */
+export async function listarCursos(db: D1Database, pessoa: Pessoa | null): Promise<CursoCompleto[]> {
   const [c, a] = await db.batch([
-    db.prepare("SELECT area, dados FROM cursos WHERE publicado=1 ORDER BY area, ordem, id"),
+    db.prepare("SELECT area, dados FROM cursos WHERE publicado=1 OR ? ORDER BY area, ordem, id").bind(pessoa?.papel === "coordenacao" ? 1 : 0),
     db.prepare("SELECT id, curso_id, modulo_id, titulo, minutos FROM aulas WHERE ativa=1 ORDER BY curso_id, ordem"),
   ]);
   const aulas = a.results as AulaResumo[];

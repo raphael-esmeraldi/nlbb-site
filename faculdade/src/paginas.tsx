@@ -1,7 +1,7 @@
 import type { Child } from "hono/jsx";
 import { raw } from "hono/html";
 import type { Aula, Certificado, CursoCompleto, Ficha, Pedido, Pessoa, Questao, TentativaCompleta } from "./dados.ts";
-import { cursoConcluido, moduloCompleto, situacaoFinal, situacaoModulo, temCertificado } from "./regras.ts";
+import { citar, cursoConcluido, moduloCompleto, situacaoFinal, situacaoModulo, temCertificado } from "./regras.ts";
 import type { Historico, Situacao } from "./regras.ts";
 
 const SITE = "https://www.nlbb.com.br";
@@ -179,8 +179,9 @@ export function PaginaCurso(p: { pessoa: Pessoa | null; curso: CursoCompleto; fi
     <Moldura titulo={curso.titulo} pessoa={p.pessoa} papel indexar={!p.pessoa}>
       <div class="miolo bloco">
         <h1>{curso.titulo}</h1>
+        {curso.situacao === "revisao" && <p class="aviso">Em revisão. Só a coordenação vê este curso.</p>}
         <p class="chamada">{curso.resumo}</p>
-        <p class="medidas">{[curso.publico, curso.edicaoRegras && `Regras ${curso.edicaoRegras}`, `${duracao(curso.minutos)} de aulas`].filter(Boolean).join(". ")}.</p>
+        <p class="medidas">{[curso.publico?.replace(/\.$/, ""), curso.edicaoRegras && `Regras ${curso.edicaoRegras}`, `${duracao(curso.minutos)} de aulas`].filter(Boolean).join(". ")}.</p>
         {h && !h.prerequisitosOk && antes.map((c) => <p class="aviso">Comece por <a href={`/curso/${c.id}`}>{c.titulo}</a>. A prova final deste curso só abre depois dele.</p>)}
         {p.certificado
           ? <p class="acoes"><a class="botao" href={`/certificado/${p.certificado.codigo}`}>Ver certificado</a></p>
@@ -195,7 +196,7 @@ export function PaginaCurso(p: { pessoa: Pessoa | null; curso: CursoCompleto; fi
                 : <p class="acoes"><a class="botao" href={`/matricula?curso=${curso.id}`}>Pedir matrícula</a></p>)}
         <Sumula curso={curso} h={h} />
         <details class="regras">
-          <summary>Como funcionam as provas</summary>
+          <summary>Como funciona o curso</summary>
           <ul>
             <li>Cada aula termina com perguntas rápidas. Elas servem para fixar e não reprovam.</li>
             {av.provaModulo && <li>A prova do módulo tem {av.provaModulo.questoes} questões e abre quando as aulas dele estão feitas. A nota mínima é {av.provaModulo.notaMinima}. Se não passar, tente de novo depois de {av.provaModulo.intervaloHoras} horas.</li>}
@@ -369,7 +370,7 @@ function Pergunta(p: { q: Questao; n: number; ordem: number[]; marcada?: number;
           </label>
         );
       })}
-      {p.corrigida && <p class="explica">{p.semGabarito ? (certa ? "Você acertou." : "Você errou. Revise a aula antes de tentar de novo.") : q.explicacao}{q.artigo && ` Artigo ${q.artigo}.`}</p>}
+      {p.corrigida && <p class="explica">{p.semGabarito ? (certa ? "Você acertou." : "Você errou. Revise a aula antes de tentar de novo.") : q.explicacao}{q.artigo && ` ${citar(q.artigo)}`}</p>}
     </fieldset>
   );
 }

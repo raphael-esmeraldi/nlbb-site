@@ -34,7 +34,7 @@ npm run dev
 
 Um curso por pasta: `curso.json`, `questoes.json`, `aulas/<id>.md` e, se houver, `pratica.md` (só a coordenação vê). Importar de novo atualiza o curso sem apagar notas nem progresso; aula ou questão retirada do curso é desativada, não apagada. `--so-conferir` valida sem gravar.
 
-Campos opcionais do `curso.json`: `area` (`arbitragem` ou `ensino`), `publico`, `ordem` e `certificado` (sem ele, só curso com prova final certifica). Sem `provaModulo`, `provaFinal` ou `pratica`, a etapa não existe.
+Campos opcionais do `curso.json`: `area` (`arbitragem` ou `ensino`), `publico`, `ordem`, `situacao` (`revisao` deixa o curso visível só para a coordenação) e `certificado` (sem ele, só curso com prova final certifica). Sem `provaModulo`, `provaFinal` ou `pratica`, a etapa não existe.
 
 ## Regras que o código garante
 

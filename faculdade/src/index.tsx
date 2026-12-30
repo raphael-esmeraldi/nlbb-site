@@ -57,11 +57,11 @@ app.onError((e, c) => {
 
 // ── Páginas abertas ─────────────────────────────────────────────────────
 
-app.get("/", async (c) => c.html(<t.Inicio pessoa={c.var.pessoa} cursos={await d.listarCursos(c.env.DB)} />));
+app.get("/", async (c) => c.html(<t.Inicio pessoa={c.var.pessoa} cursos={await d.listarCursos(c.env.DB, c.var.pessoa)} />));
 app.get("/privacidade", (c) => c.html(<t.Privacidade pessoa={c.var.pessoa} />));
 
 app.get("/curso/:id", async (c) => {
-  const cursos = await d.listarCursos(c.env.DB);
+  const cursos = await d.listarCursos(c.env.DB, c.var.pessoa);
   const curso = cursos.find((x) => x.id === c.req.param("id"));
   if (!curso) return naoAchei(c);
   const { pessoa } = c.var;
@@ -72,11 +72,11 @@ app.get("/curso/:id", async (c) => {
   return c.html(<t.PaginaCurso pessoa={pessoa} curso={curso} cursos={cursos} ficha={ficha} certificado={certificados.find((x) => x.curso_id === curso.id)} pediu={Boolean(pediu)} />);
 });
 
-app.get("/matricula", async (c) => c.html(<t.Matricula cursos={await d.listarCursos(c.env.DB)} valores={{ curso: c.req.query("curso") }} erros={[]} />));
+app.get("/matricula", async (c) => c.html(<t.Matricula cursos={await d.listarCursos(c.env.DB, c.var.pessoa)} valores={{ curso: c.req.query("curso") }} erros={[]} />));
 app.post("/matricula", async (c) => {
   if (!(await dentroDoLimite(c, "matricula"))) return muitasVezes(c);
   const v = await campos(c);
-  const cursos = await d.listarCursos(c.env.DB);
+  const cursos = await d.listarCursos(c.env.DB, c.var.pessoa);
   const x = { curso: v("curso"), nome: v("nome", 120).replace(/\s+/g, " "), telefone: v("telefone", 20), menor: v("menor") === "1", responsavel: v("responsavel", 120).replace(/\s+/g, " "), responsavelTelefone: v("responsavelTelefone", 20) };
   const foneOk = (s: string) => /^\d{10,13}$/.test(s.replace(/\D/g, ""));
   const nomeOk = (s: string) => /^[\p{L}\p{M}.'’-]+( [\p{L}\p{M}.'’-]+)+$/u.test(s);
@@ -117,7 +117,7 @@ app.get("/certificado/:codigo", async (c) => {
 
 app.get("/estudar", async (c) => {
   const pessoa = c.var.pessoa!;
-  const cursos = await d.listarCursos(c.env.DB);
+  const cursos = await d.listarCursos(c.env.DB, c.var.pessoa);
   const ficha = await d.lerFicha(c.env.DB, pessoa.id, cursos);
   return c.html(<t.Estudar pessoa={pessoa} cursos={cursos} ficha={ficha} certificados={await d.emitirCertificados(c.env.DB, pessoa, cursos, ficha)} />);
 });
@@ -125,7 +125,7 @@ app.get("/estudar", async (c) => {
 app.post("/curso/:id/pedir", async (c) => {
   const p = c.var.pessoa!;
   const id = c.req.param("id");
-  if (!(await d.listarCursos(c.env.DB)).some((x) => x.id === id)) return naoAchei(c);
+  if (!(await d.listarCursos(c.env.DB, c.var.pessoa)).some((x) => x.id === id)) return naoAchei(c);
   await c.env.DB.prepare(
     "INSERT INTO pedidos (id, pessoa_id, curso_id, nome, telefone, menor, responsavel, responsavel_telefone, criado) SELECT ?1,?2,?3,?4,?5,?6,?7,?8,?9 WHERE NOT EXISTS (SELECT 1 FROM pedidos WHERE pessoa_id=?2 AND curso_id=?3) AND NOT EXISTS (SELECT 1 FROM matriculas WHERE pessoa_id=?2 AND curso_id=?3)",
   ).bind(crypto.randomUUID(), p.id, id, p.nome, p.telefone, p.menor, p.responsavel, p.responsavel_telefone, new Date().toISOString()).run();
@@ -135,7 +135,7 @@ app.post("/curso/:id/pedir", async (c) => {
 /** Curso + histórico, só se a pessoa pode estudar nele. */
 async function acesso(c: Ctx, cursoId: string) {
   const pessoa = c.var.pessoa!;
-  const cursos = await d.listarCursos(c.env.DB);
+  const cursos = await d.listarCursos(c.env.DB, c.var.pessoa);
   const curso = cursos.find((x) => x.id === cursoId);
   const ficha = await d.lerFicha(c.env.DB, pessoa.id, cursos);
   if (!curso || (pessoa.papel !== "coordenacao" && !ficha.matriculas.has(cursoId))) return null;
@@ -227,7 +227,7 @@ app.get("/coordenacao", async (c) => {
     db.prepare("SELECT * FROM pedidos ORDER BY criado LIMIT 200"),
     db.prepare("SELECT p.*, (SELECT group_concat(curso_id) FROM matriculas m WHERE m.pessoa_id=p.id) AS cursos, (SELECT count(*) FROM aulas_feitas f WHERE f.pessoa_id=p.id) AS aulas FROM pessoas p WHERE p.papel='aluno' AND instr(lower(p.nome), lower(?)) > 0 ORDER BY p.nome LIMIT 300").bind(busca),
   ]);
-  return c.html(<t.Coordenacao pessoa={c.var.pessoa!} busca={busca} cursos={await d.listarCursos(db)} pedidos={pedidos.results as d.Pedido[]} alunos={alunos.results as (d.Pessoa & { cursos: string | null; aulas: number })[]} />);
+  return c.html(<t.Coordenacao pessoa={c.var.pessoa!} busca={busca} cursos={await d.listarCursos(db, c.var.pessoa)} pedidos={pedidos.results as d.Pedido[]} alunos={alunos.results as (d.Pessoa & { cursos: string | null; aulas: number })[]} />);
 });
 
 app.post("/coordenacao/pedido/:id", async (c) => {
@@ -236,7 +236,7 @@ app.post("/coordenacao/pedido/:id", async (c) => {
   // Apagar devolvendo a linha garante que dois cliques não criem dois alunos.
   const x = ["aprovar", "recusar"].includes(acao) ? await db.prepare("DELETE FROM pedidos WHERE id=? RETURNING *").bind(c.req.param("id")).first<d.Pedido>() : null;
   if (!x || acao === "recusar") return c.redirect("/coordenacao", 303);
-  const cursos = await d.listarCursos(db);
+  const cursos = await d.listarCursos(db, c.var.pessoa);
   const id = x.pessoa_id ?? crypto.randomUUID();
   await db.batch([
     ...(x.pessoa_id ? [] : [db.prepare("INSERT INTO pessoas (id, nome, telefone, menor, responsavel, responsavel_telefone, criada) VALUES (?,?,?,?,?,?,?)").bind(id, x.nome, x.telefone, x.menor, x.responsavel, x.responsavel_telefone, new Date().toISOString())]),
@@ -256,7 +256,7 @@ app.get("/coordenacao/aluno/:id", async (c) => {
   const db = c.env.DB;
   const aluno = await buscarAluno(c, c.req.param("id"));
   if (!aluno) return naoAchei(c);
-  const cursos = await d.listarCursos(db);
+  const cursos = await d.listarCursos(db, c.var.pessoa);
   const ficha = await d.lerFicha(db, aluno.id, cursos);
   const praticas = await db.prepare("SELECT curso_id, avaliador, observacao, quando FROM praticas WHERE pessoa_id=?").bind(aluno.id).all<{ curso_id: string; avaliador: string; observacao: string; quando: string }>();
   return c.html(<t.FichaAluno pessoa={c.var.pessoa!} aluno={aluno} cursos={cursos} ficha={ficha} praticas={praticas.results} certificados={await d.emitirCertificados(db, aluno, cursos, ficha)} />);
@@ -267,7 +267,7 @@ app.post("/coordenacao/aluno/:id", async (c) => {
   const aluno = await buscarAluno(c, c.req.param("id"));
   if (!aluno) return naoAchei(c);
   const v = await campos(c);
-  const cursos = await d.listarCursos(db);
+  const cursos = await d.listarCursos(db, c.var.pessoa);
   const curso = cursos.find((x) => x.id === v("curso"));
   switch (v("acao")) {
     case "codigo":
